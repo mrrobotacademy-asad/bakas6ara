@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية مستر روبوت للتدريب وتعليم البرمجة والذكاء الإصطناعي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Fira+Code:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --success-color: #2ea44f;
+            --danger-color: #f85149;
+            --warning-color: #f0883e;
+            --border-color: #30363d;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 120px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            margin: 10px 0 5px 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s, opacity 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn:disabled {
+            background-color: #21262d;
+            color: #8b949e;
+            cursor: not-allowed;
+        }
+
+        .btn-youtube {
+            background-color: #ff0000;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+        }
+
+        .btn-check {
+            background-color: #8957e5;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .timer-box {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--warning-color);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-family: 'Fira Code', monospace;
+            z-index: 1000;
+        }
+
+        pre,
+        .code-editor {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Fira Code', monospace;
+            overflow-x: auto;
+            color: #ff7b72;
+        }
+
+        .editor-container {
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #0d1117;
+        }
+
+        /* --- تصميم تبويبات اللغات الجديدة --- */
+        .code-tabs {
+            display: flex;
+            background-color: #161b22;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #8b949e;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-top: 3px solid transparent;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background-color: #21262d;
+            color: #c9d1d9;
+        }
+
+        .tab-btn.active {
+            color: var(--accent-color);
+            background-color: #0d1117;
+            border-top-color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .editor-header {
+            background-color: #1f242c;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .code-editor {
+            width: 100%;
+            height: 180px;
+            background-color: transparent;
+            color: #79c0ff;
+            border: none;
+            resize: vertical;
+            box-sizing: border-box;
+            font-size: 1rem;
+            line-height: 1.5;
+            padding: 15px;
+        }
+
+        .code-editor:focus {
+            outline: none;
+        }
+
+        .console-output {
+            background-color: #05070a;
+            border-top: 1px solid var(--border-color);
+            padding: 15px;
+            font-family: 'Fira Code', monospace;
+            direction: ltr;
+            text-align: left;
+            min-height: 60px;
+            color: #58a6ff;
+            white-space: pre-wrap;
+        }
+
+        .console-title {
+            font-size: 0.8rem;
+            color: #8b949e;
+            margin-bottom: 5px;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .badge {
+            background-color: #21262d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-block {
+            margin: 15px 0;
+            padding: 10px 15px;
+            border-left: 4px solid var(--accent-color);
+            background-color: rgba(88, 166, 255, 0.1);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-block.mistake {
+            border-left-color: var(--danger-color);
+            background-color: rgba(248, 81, 73, 0.1);
+        }
+
+        .info-block.challenge {
+            border-left-color: var(--warning-color);
+            background-color: rgba(240, 136, 62, 0.1);
+        }
+
+        .breakdown-list {
+            padding-right: 20px;
+            margin: 10px 0;
+        }
+
+        .breakdown-list li {
+            margin-bottom: 5px;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .option-item {
+            margin-bottom: 12px;
+            background-color: var(--bg-color);
+            padding: 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #1f242c;
+        }
+
+        .option-item input {
+            margin-left: 12px;
+            cursor: pointer;
+        }
+
+        .option-item.correct {
+            background-color: rgba(46, 164, 79, 0.15) !important;
+            border-color: var(--success-color) !important;
+        }
+
+        .option-item.wrong {
+            background-color: rgba(248, 81, 73, 0.15) !important;
+            border-color: var(--danger-color) !important;
+        }
+
+        .feedback-msg {
+            font-weight: bold;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .certificate-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 8px double var(--accent-color);
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            color: #fff;
+            margin-top: 20px;
+        }
+
+        .certificate-box h2 {
+            color: #ffd700;
+            font-size: 2.2rem;
+            margin-top: 0;
+        }
+
+        .certificate-box .student-name {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        #quiz-container,
+        #result-container {
+            display: none;
+        }
+
+        .interactive-tab {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .interactive-tab-header {
+            background-color: #1f242c;
+            padding: 12px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .interactive-tab-header:hover {
+            background-color: #282e38;
+        }
+
+        .interactive-tab-content {
+            padding: 15px;
+            background-color: var(--bg-color);
+            display: none;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .interactive-tab.active .interactive-tab-content {
+            display: block;
+        }
+
+        .interactive-tab-header::after {
+            content: '📂';
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .interactive-tab.active .interactive-tab-header::after {
+            content: '📂';
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="timer-box" id="timer-box" style="display: none;">الوقت المتبقي: <span id="timer-display">60:00</span>
+    </div>
+
+    <header>
+        <img src="https://i.postimg.cc/H8J4gQj6/image.png" alt="لوجو أكاديمية مستر روبوت" class="logo">
+        <h1>أكاديمية مستر روبوت</h1>
+        <p>مهندس / أندرو مجدي</p>
+        <a href="https://youtube.com/@mrrobotacademy?si=OnsqGekQOfPy-_QL" target="_blank" class="btn btn-youtube">قناة
+            اليوتيوب الرسمية</a>
+    </header>
+
+    <div class="container">
+
+        <section class="card" id="lessons-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>📚 المحاضرة والشرح التفاعلي</h2>
+                <span class="badge" id="lesson-progress">الدرس 1 من 40</span>
+            </div>
+
+            <div id="lesson-content-area"></div>
+
+            <div class="nav-controls">
+                <button class="btn" id="prev-lesson-btn" onclick="navigateLesson(-1)">⬅ الدرس السابق</button>
+                <button class="btn" id="next-lesson-btn" onclick="navigateLesson(1)">الدرس التالي ➡</button>
+            </div>
+        </section>
+
+        <section id="quiz-setup" class="card">
+            <h2>📝 اختبار بايثون التفاعلي الشامل (50 سؤال)</h2>
+            <p>يرجى إدخال اسمك ثلاثي.</p>
+            <div class="input-group">
+                <label for="student-name-input">اسم الطالب / الطالبة:</label>
+                <input type="text" id="student-name-input" placeholder="اكتب اسمك الثلاثي هنا...">
+            </div>
+            <button class="btn" style="width: 100%; margin: 10px 0;" onclick="startQuiz()">ابدأ الاختبار التفاعلي الآن
+                🚀</button>
+        </section>
+
+        <section id="quiz-container" class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 id="question-title">السؤال الحالي:</h2>
+                <span class="badge" id="quiz-progress">السؤال 1 من 50</span>
+            </div>
+
+            <div id="dynamic-quiz-area"></div>
+
+            <div id="feedback-area"></div>
+
+            <div class="nav-controls">
+                <button class="btn" id="prev-quiz-btn" onclick="navigateQuiz(-1)">السابق</button>
+                <button class="btn btn-check" id="check-ans-btn" onclick="checkCurrentAnswer()">التحقق من الإجابة
+                    🔍</button>
+                <button class="btn" id="next-quiz-btn" onclick="navigateQuiz(1)">التالي</button>
+            </div>
+
+            <button type="button" class="btn"
+                style="background-color: var(--success-color); width: 100%; margin-top: 25px;"
+                onclick="submitQuiz()">تأكيد إنهاء الاختبار بالكامل وإرسال الإجابات ✔</button>
+        </section>
+
+        <section id="result-container" class="card">
+            <h2>🎉 نتيجة الاختبار النهائية</h2>
+            <p id="score-summary"></p>
+
+            <div class="certificate-box" id="certificate">
+                <h2>تقرير الأكاديمية الرسمي</h2>
+                <p>تقرير شامل بأن الطالب/الطالبة:</p>
+                <div class="student-name" id="cert-name">طالب أكاديمية مستر روبوت</div>
+                <p>قد أتم الواجبات والاختبار لـ <b>مبادئ لغة Python الأساسية والتصحيح التفاعلي المطور</b></p>
+                <p id="cert-score">بدرجة: 100%</p>
+                <div style="margin-top: 30px; font-size: 0.9rem; color: #8892b0;">تم الاعتماد ومراجعة الأداء برمجياً
+                    بنجاح 🤖</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <button class="btn btn-whatsapp" onclick="shareToWhatsApp()">إرسال التقرير على الواتساب 📱</button>
+                <button class="btn" style="background-color: #6e7681;" onclick="location.reload()">إعادة الاختبار
+                    والدروس 🔄</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- أولاً: مصفوفة الشرح التفاعلي كاملة (40 نقطة فريدة ومبتكرة) ---
+        const lessonsData = [
+            {
+                "title": "1. إنشاء القوائم (Lists) والتعرف عليها 📦",
+                "level": "Beginner",
+                "code": "toys = [\"car\", \"ball\"]\nprint(toys)",
+                "concept": "القائمة (List) في لغة بايثون هي عبارة عن هيكل بيانات متطور يسمح لك بتخزين مجموعة كبيرة من البيانات (مثل النصوص، الأرقام، أو حتى قوائم أخرى) داخل متغير واحد فقط، بدلاً من إنشاء عشرات المتغيرات المنفصلة. تتميز القوائم بأنها مرنة جداً؛ حيث تحتفظ بترتيب العناصر كما أدخلتها بدقة، وتسمح لك بتعديلها لاحقاً سواء بالإضافة أو الحذف. يتم تعريفها برمجياً باستخدام الأقواس المربعة `[]` والفصل بين العناصر بفاصلة `,`.",
+                "realWorld": "تخيل أنك تقوم بتصميم واجهة لتطبيق مطعم؛ بدلاً من إنشاء متغير لكل وجبة، تقوم بإنشاء قائمة واحدة تسميها 'المنيو' وتضع بداخلها كل الوجبات. هذا يسهل عليك عرضها للمستخدم دفعة واحدة أو البحث بداخلها.",
+                "breakdown": [
+                    "toys: هو اسم المتغير الذي اخترناه ليكون بمثابة الصندوق الذي يحفظ البيانات. يمكنك تسميته بأي اسم يعبر عن محتواه.",
+                    "=: علامة الإسناد، وتعني 'ضع ما على اليمين داخل المتغير الذي على اليسار'.",
+                    "[\"car\", \"ball\"]: الأقواس المربعة تخبر بايثون أننا ننشئ قائمة. والعناصر بداخلها محاطة بعلامات تنصيص لأنها نصوص (Strings).",
+                    "print(toys): دالة الطباعة تأخذ القائمة كاملة وتعرضها على الشاشة كما هي بأقواسها."
+                ],
+                "mental": "تخيل القائمة كرف خشبي مقسم إلى خانات مرقمة. كل خانة تحمل غرضاً معيناً. يمكنك النظر إلى الرف بالكامل (طباعة القائمة)، أو التركيز على خانة واحدة محددة.",
+                "mistake": "من أشهر الأخطاء استخدام الأقواس العادية `()` بدلاً من المربعة `[]`، مما يؤدي لإنشاء هيكل بيانات مختلف يسمى (Tuple)، وهو هيكل صلب لا يمكن تعديل عناصره أو الإضافة إليه لاحقاً.",
+                "pro": "في لغات أخرى مثل JavaScript، تُعرف القوائم باسم المصفوفات (Arrays) وتُكتب بنفس الطريقة تماماً `[]`، مما يجعل انتقالك بين اللغتين في المستقبل أمراً سهلاً ومألوفاً.",
+                "challenge": "قم بإنشاء قائمة جديدة باسم `my_skills` وضع بداخلها 3 مهارات تتقنها (كنصوص)، ثم قم بطباعة القائمة للتأكد من نجاحك."
+            },
+            {
+                "title": "2. إضافة عنصر لنهاية القائمة (append) ➕",
+                "level": "Beginner",
+                "code": "toys = [\"car\", \"ball\"]\ntoys.append(\"plane\")\nprint(toys)",
+                "concept": "دالة `append()` هي الأداة السحرية لزيادة حجم القائمة أثناء عمل البرنامج. وظيفتها محددة وصارمة: تقوم بأخذ العنصر الذي تمرره إليها وتضعه دائماً في نهاية القائمة (في الذيل)، دون أن تعبث بترتيب العناصر الموجودة مسبقاً. هذه الدالة تعدل القائمة الأصلية مباشرة ولا تقوم بإنشاء قائمة جديدة.",
+                "realWorld": "فكر فيها كقائمة المشتركين في نشرتك البريدية؛ كلما قام شخص جديد بالتسجيل في موقعك، يقوم النظام باستخدام `append` لإضافة بريده الإلكتروني في أسفل القائمة ليتم إرسال الرسائل إليه لاحقاً.",
+                "breakdown": [
+                    "toys.append: نكتب اسم القائمة أولاً، ثم نضع نقطة `.` للوصول إلى الأدوات الخاصة بها، ثم نكتب اسم الدالة.",
+                    "(\"plane\"): نفتح أقواساً عادية ونضع بداخلها العنصر الجديد. الدالة هنا تقبل عنصراً واحداً فقط في كل مرة.",
+                    "print(toys): عند طباعة القائمة الآن، ستجد أن طولها زاد وأصبح محتواها ['car', 'ball', 'plane']."
+                ],
+                "mental": "الأمر يشبه تماماً الوقوف في طابور الخبز؛ كل شخص جديد يأتي يقف في آخر الطابور ولا يتخطى الأشخاص الموجودين قبله.",
+                "mistake": "محاولة تمرير أكثر من عنصر في نفس الوقت، مثل `toys.append(\"plane\", \"boat\")`، هذا سيؤدي إلى خطأ برمجي (TypeError) لأن الدالة مصممة لاستقبال مدخل واحد فقط.",
+                "pro": "إذا كنت تريد إضافة عدة عناصر دفعة واحدة، يمكنك استخدام دالة أخرى تسمى `extend()` أو استخدام علامة الجمع `+` لدمج قائمتين. دالة `append` تعادل دالة `push()` في لغة جافاسكريبت.",
+                "challenge": "أضف لغة برمجة رابعة إلى قائمة لغاتك المفضلة باستخدام دالة `append`، ثم اطبع القائمة."
+            },
+            {
+                "title": "3. إدراج عنصر في موقع محدد بدقة (insert) 📍",
+                "level": "Intermediate",
+                "code": "toys = [\"car\", \"ball\"]\ntoys.insert(0, \"train\")\nprint(toys)",
+                "concept": "على عكس دالة `append` التي تضيف في النهاية فقط، تمنحك دالة `insert()` تحكماً جراحياً؛ فهي تتيح لك اختيار الموقع الدقيق (Index) الذي تريد وضع العنصر الجديد فيه. عند إدراج العنصر، لا يتم مسح العنصر القديم الموجود في نفس المكان، بل يتم دفعه هو وبقية العناصر خطوة واحدة نحو اليمين لإفساح المجال للوافد الجديد.",
+                "realWorld": "تخيل أنك تدير مهامك اليومية في تطبيق To-Do List. فجأة، تلقيت مهمة عاجلة جداً من مديرك. ستستخدم `insert` لوضع هذه المهمة في أعلى القائمة (Index 0)، ليتم تأجيل باقي المهام خطوة للوراء.",
+                "breakdown": [
+                    "toys.insert: استدعاء دالة الإدراج المرتبطة بالقائمة.",
+                    "(0, \"train\"): هذه الدالة تحتاج لمعلومتين (معاملين)؛ الأول هو الرقم المرجعي للمكان (0 يعني الخانة الأولى)، والثاني هو العنصر المراد إضافته (\"train\").",
+                    "print(toys): النتيجة ستصبح ['train', 'car', 'ball']. لاحظ كيف تحركت car من المركز الأول للثاني."
+                ],
+                "mental": "تخيل أنك تضع كتاباً جديداً في منتصف رف كتب مزدحم؛ ستحتاج إلى دفع الكتب التي على اليمين قليلاً لتصنع فجوة تتسع للكتاب الجديد.",
+                "mistake": "كتابة العنصر النصي أولاً قبل الرقم، مثل `insert(\"train\", 0)`، مما يتسبب في خطأ تعارض الأنواع لأن بايثون تتوقع رقماً في الخانة الأولى لتحديد المكان.",
+                "pro": "كن حذراً عند استخدام `insert(0, ...)` مع القوائم التي تحتوي على ملايين العناصر. إزاحة ملايين العناصر لليمين يستهلك وقتاً طويلاً من المعالج ويسبب بطء النظام. إذا كنت تحتاج للإضافة في البداية بكثرة، هناك هياكل بيانات أفضل مثل `deque`.",
+                "challenge": "قم بإنشاء قائمة تحتوي على رقمين، واستخدم `insert` لوضع رقم ثالث في المنتصف تماماً (بين الرقمين)."
+            },
+            {
+                "title": "4. حذف عنصر بالبحث عن اسمه (remove) ❌",
+                "level": "Beginner",
+                "code": "toys = [\"car\", \"ball\", \"plane\"]\ntoys.remove(\"ball\")\nprint(toys)",
+                "concept": "دالة `remove()` مصممة خصيصاً عندما تعرف اسم أو قيمة العنصر الذي تريد حذفه، ولكنك لا تعرف مكانه ور رقمه المرجعي (Index) في القائمة. تقوم هذه الدالة بالبحث من يسار القائمة إلى يمينها، وبمجرد أن تجد أول تطابق للقيمة التي أدخلتها، تقوم بحذفه فوراً وتتوقف عن البحث. هي لا تُرجع العنصر المحذوف، بل تدمره فحسب.",
+                "realWorld": "في نظام إدارة مخازن المتجر، إذا تم بيع آخر قطعة من منتج معين، يقوم البرنامج باستخدام دالة `remove` للبحث عن اسم المنتج وحذفه من قائمة 'المنتجات المتاحة للعرض'.",
+                "breakdown": [
+                    "toys.remove: استدعاء أداة الحذف المدمجة في بايثون للقوائم.",
+                    "(\"ball\"): القيمة الدقيقة التي نريد التخلص منها. يجب أن تكون مطابقة تماماً للقيمة الموجودة في القائمة (بما في ذلك حالة الأحرف الكبيرة والصغيرة).",
+                    "print(toys): النتيجة ['car', 'plane']. لقد اختفت الكرة تماماً والتأمت القائمة."
+                ],
+                "mental": "الأمر يشبه استخدام خاصية 'البحث والاستبدال' في ملفات الوورد؛ أنت تخبر الكمبيوتر بالكلمة التي تبحث عنها، وهو يجدها ويمحوها.",
+                "mistake": "أكبر فخ للمبتدئين هو محاولة حذف عنصر غير موجود في القائمة أساساً. سيؤدي هذا فوراً إلى توقف البرنامج بظهور خطأ (ValueError). لتجنب ذلك، نستخدم غالباً شرط `if item in list:` قبل الحذف.",
+                "pro": "إذا كان هناك أكثر من عنصر بنفس القيمة (مثلاً كرتين في القائمة)، دالة `remove` ستحذف الكرة الأولى فقط وتترك الباقي. لحذف جميع التكرارات، ستحتاج إلى استخدام حلقة تكرار `while`.",
+                "challenge": "قم بعمل قائمة تحتوي على اسمك مرتين. استخدم دالة `remove` مرة واحدة لاسمك، واطبع النتيجة لتلاحظ ما سيحدث."
+            },
+            {
+                "title": "5. سحب العنصر من القائمة وحذفه بالرقم (pop) 📤",
+                "level": "Intermediate",
+                "code": "toys = [\"car\", \"ball\", \"plane\"]\ntoys.pop()\nprint(toys)",
+                "concept": "دالة `pop()` هي الأخت الأكثر ذكاءً لدالة الحذف. بشكل افتراضي (إذا لم تمرر لها أي رقم)، تقوم بالذهاب إلى نهاية القائمة، وتزيل العنصر الأخير منها تماماً. ولكن الميزة القاتلة هنا هي أنها 'تستخرج' العنصر بدلاً من تدميره، مما يعني أنها تقدمه لك كقيمة يمكنك استخدامها في سطر الأوامر قبل أن يختفي. يمكنها أيضاً أخذ رقم (Index) لحذف أي عنصر محدد.",
+                "realWorld": "هل فكرت يوماً كيف يعمل زر التراجع (Undo - Ctrl+Z) في برامج التصميم؟ البرنامج يحفظ كل حركاتك في قائمة. عند الضغط على تراجع، يقوم بعمل `pop()` لآخر حركة قمت بها لإلغائها من القائمة وتنفيذ عكسها.",
+                "breakdown": [
+                    "toys.pop(): الاستدعاء بدون وضع رقم داخل الأقواس يعني 'استهدف العنصر الأخير مباشرة'. الدالة ستحذف 'plane'.",
+                    "print(toys): القائمة المتبقية أصبحت أقصر الآن ومحتواها ['car', 'ball'].",
+                    "لو أردنا حذف العنصر الأول كنا سنكتب toys.pop(0)."
+                ],
+                "mental": "تخيل أن لديك علبة مناديل مليئة. عندما تسحب المنديل العلوي، فإنه يخرج من العلبة (حُذف منها)، لكنه الآن في يدك (يمكنك استخدامه قبل رميه).",
+                "mistake": "استخدام دالة `pop()` على قائمة فارغة تماماً ليس بها أي عناصر سيؤدي إلى خطأ كارثي (IndexError) يتسبب في انهيار الكود، لأن الدالة لا تجد شيئاً لتسحبه.",
+                "pro": "دالة `pop()` هي حجر الأساس لبناء خوارزمية (المكدس - Stack) التي تعتمد على مبدأ LIFO (آخر من يدخل هو أول من يخرج)، وهي مستخدمة بكثرة في هندسة البرمجيات المعقدة.",
+                "challenge": "استخدم دالة `pop(1)` على قائمة مكونة من 3 أرقام، واكتشف أي رقم سيختفي (الأول، الثاني، أم الثالث؟)."
+            },
+            {
+                "title": "6. الاحتفاظ بالعنصر المستخرج من pop 💾",
+                "level": "Intermediate",
+                "code": "toys = [\"car\", \"ball\", \"plane\"]\nlast_toy = toys.pop()\nprint(\"Extracted:\", last_toy)\nprint(\"List now:\", toys)",
+                "concept": "استكمالاً للنقطة السابقة، هذا الكود يوضح الجوهر الحقيقي لدالة `pop`. بما أن الدالة تُرجع العنصر الذي حذفته، يمكننا استقبال هذا العنصر وتخزينه داخل متغير جديد. هذا التقسيم يسمح لنا بتقليص حجم القائمة الأصلية مع الاحتفاظ بالبيانات المحذوفة للعمل عليها أو إرسالها لمكان آخر في النظام.",
+                "realWorld": "تخيل نظام توزيع التذاكر في بنك. قائمة الانتظار تحتوي على أرقام العملاء. عندما يفرغ الموظف، النظام يقوم بـ `pop` لأول رقم من القائمة، ويخزنه في متغير يسمى `current_customer` ليتم عرضه على الشاشة الكبيرة فوق الشباك.",
+                "breakdown": [
+                    "toys.pop(): تقوم بعملية الاستخراج للعنصر الأخير ('plane').",
+                    "last_toy = ...: تخزن الكلمة 'plane' داخل هذا المتغير الجديد.",
+                    "print(\"Extracted:\", last_toy): تطبع القيمة التي تم سحبها فقط للتحقق منها.",
+                    "print(\"List now:\", toys): تثبت لك أن القائمة الأصلية قد تخلصت بالفعل من هذا العنصر."
+                ],
+                "mental": "كأنك تفتح صندوق أدواتك، وتسحب منه مفكاً. الصندوق أصبح ناقصاً أداة، ولكن المفك الآن موجود بأمان في جيبك (المتغير) لتستخدمه في إصلاح شيء ما.",
+                "mistake": "الاعتقاد بأن دالة `remove()` تعمل بنفس الطريقة. إذا حاولت كتابة `last = toys.remove('ball')`، فإن المتغير `last` سيحتوي على قيمة العدم (None)، لأن `remove` لا تُرجع أي شيء بعد الحذف.",
+                "pro": "استخدام هذا النمط شائع جداً عند نقل العناصر بين قائمتين؛ تسحب من الأولى بـ pop وتضيف في الثانية بـ append في نفس السطر: `list2.append(list1.pop())`.",
+                "challenge": "قم بسحب العنصر الأخير من قائمة أرقام، ثم قم بجمع هذا الرقم المسحوب مع الرقم 10 واطبع الناتج."
+            },
+            {
+                "title": "7. ترتيب عناصر القائمة (sort) 🔤",
+                "level": "Beginner",
+                "code": "toys = [\"plane\", \"car\", \"ball\"]\ntoys.sort()\nprint(toys)",
+                "concept": "دالة `sort()` هي أداة ترتيب قوية جداً. تقوم بمسح كل محتويات القائمة، ثم تعيد ترتيبها بشكل تصاعدي وتلقائي. إذا كانت القائمة تحتوي على نصوص، يتم ترتيبها أبجدياً (من A إلى Z). وإذا كانت تحتوي على أرقام، يتم ترتيبها من الأصغر للأكبر. المميز هنا أن هذا الترتيب يحدث (In-place)، أي أنه يعدل القائمة الأصلية مباشرة في الذاكرة دون إنشاء نسخة جديدة.",
+                "realWorld": "عندما تتصفح متجراً إلكترونياً وتضغط على زر 'ترتيب حسب السعر من الأقل للأعلى'. في الكواليس، يستدعي المبرمج دالة `sort` لترتيب قائمة المنتجات المعروضة أمامك بثوانٍ معدودة.",
+                "breakdown": [
+                    "toys.sort(): استدعاء الدالة. لاحظ الأقواس الفارغة التي تعني استخدام الإعدادات الافتراضية (التصاعدي).",
+                    "تبدأ الدالة بمقارنة الحروف الأولى: b قبل c قبل p.",
+                    "print(toys): النتيجة هي قائمة جديدة الترتيب: ['ball', 'car', 'plane']."
+                ],
+                "mental": "تخيل أنك طلبت من أمين مكتبة أن يعيد ترتيب رف الكتب المبعثر أبجدياً ليسهل على الطلاب إيجاد مراجعهم. سيقوم بتبديل أماكن الكتب على نفس الرف حتى تصبح مثالية.",
+                "mistake": "محاولة استخدام دالة `sort` على قائمة مختلطة تحتوي على نصوص وأرقام معاً (مثلاً `[1, 'car', 2]`). بايثون لا تعرف كيف تقارن نصاً برقم، وسينهار البرنامج ويُخرج خطأ (TypeError).",
+                "pro": "لعكس الترتيب وجعله تنازلياً (من Z إلى A، أو الأكبر للأصغر)، يمكنك تمرير معامل خاص داخل الدالة هكذا: `toys.sort(reverse=True)`.",
+                "challenge": "قم بإنشاء قائمة تحتوي على 5 أرقام عشوائية، ورتبها ترتيباً تنازلياً (من الأكبر للأصغر) باستخدام `reverse=True` واطبعها."
+            },
+            {
+                "title": "8. نمط المتغير التراكمي (Accumulator Pattern) 🧮",
+                "level": "Intermediate",
+                "code": "grades = [70, 80, 90]\ntotal = 0\nfor grade in grades:\n    total += grade\nprint(\"Total =\", total)",
+                "concept": "نمط المتغير التراكمي هو تكتيك برمجي أساسي يستخدم لجمع قيم متفرقة لتكوين نتيجة إجمالية. يتكون من ثلاث خطوات: 1. تهيئة متغير بقيمة محايدة (مثل صفر للجمع). 2. إنشاء حلقة تكرار (Loop) تمر على القيم. 3. إضافة كل قيمة يمر عليها التكرار إلى المتغير التراكمي بشكل متتالي وتحديث قيمته. هذا النمط هو عصب العمليات الحسابية في البرمجة.",
+                "realWorld": "كمستقل (Freelancer)، عندما تقوم بحساب إجمالي أرباحك في نهاية العام. تبدأ بآلة حاسبة مصفرة (total = 0)، ثم تمر على فواتيرك شهراً بشهر وتضيف قيمتها للآلة الحاسبة لتصل للربح الكلي.",
+                "breakdown": [
+                    "total = 0: إعلان المتغير التراكمي خارج التكرار وتصفيره.",
+                    "for grade in grades: فتح حلقة تكرار تسحب الدرجات واحدة تلو الأخرى.",
+                    "total += grade: اختصار لـ `total = total + grade`. يقرأ القيمة القديمة للـ total، يضيف عليها الـ grade، ويحفظ الناتج الجديد في total مجدداً.",
+                    "print: يجب أن تكون خارج مسافة التكرار (Indentation) لتطبع النتيجة النهائية فقط (240)."
+                ],
+                "mental": "مثل حصالة نقود فارغة تضعها على مكتبك. كل يوم تضع فيها عملة نقدية. في نهاية الأسبوع تكسر الحصالة لتعرف إجمالي ما جمعته.",
+                "mistake": "وضع تعريف المتغير `total = 0` داخل حلقة الـ `for` (مع مسافة بادئة). هذا خطأ منطقي فادح لأنه سيقوم بتصفير الحصالة مع كل دورة جديدة، وفي النهاية سيطبع قيمة آخر عنصر فقط.",
+                "pro": "وراء الكواليس، تمتلك بايثون دالة سحرية مدمجة تسمى `sum()` تقوم بهذا النمط بالكامل نيابة عنك بخطوة واحدة: `total = sum(grades)`. ولكن فهم النمط اليدوي أساسي للمنطق البرمجي المعقد.",
+                "challenge": "استخدم نمط التراكم لحساب مجموع سلسلة نصوص (دمج الكلمات) بدلاً من الأرقام، وابدأ بمتغير نصي فارغ `\"\"`."
+            },
+            {
+                "title": "9. التكرار على عناصر القوائم (for loop) 🔄",
+                "level": "Beginner",
+                "code": "grades = [70, 80, 90]\nfor grade in grades:\n    print(\"Grade:\", grade)",
+                "concept": "حلقة التكرار `for` هي أداة أتمتة جبارة. بدلاً من كتابة كود لكل عنصر بشكل يدوي، تسمح لك `for` بالمرور على جميع عناصر القائمة (أو أي هيكل بيانات) واحداً تلو الآخر بالترتيب. مع كل دورة، تقوم بنسخ قيمة العنصر الحالي وتضعها في متغير مؤقت، ثم تُنفذ كتلة الأوامر الموجودة بداخلها. تستمر الحلقة حتى تنتهي القائمة تماماً وتتوقف من تلقاء نفسها.",
+                "realWorld": "تخيل أنك مدرس تقف أمام طابور الصباح وتمسك بصندوق هدايا. أنت تمر على كل طالب بالترتيب، تخرج هدية، وتسلمها له، ثم تنتقل للطالب الذي يليه، حتى ينتهي الطابور وتعود لمكتبك.",
+                "breakdown": [
+                    "for: الكلمة المفتاحية التي تخبر بايثون ببدء حلقة التكرار.",
+                    "grade: هذا هو المتغير المؤقت الذي نختلق اسمه. سيمثل (70) في الدورة الأولى، ثم (80) في الثانية، وهكذا.",
+                    "in grades:: تحدد مصدر البيانات. النقطتان الرأسيتان (:) تخبران بايثون أن الكتلة التكرارية ستبدأ الآن.",
+                    "السطر المطبوع لديه مسافة بادئة (Indentation) لتمييزه بأنه جزء من الحلقة، وسيتكرر 3 مرات."
+                ],
+                "mental": "تخيل سير خط إنتاج في مصنع تعبئة. الصناديق (القائمة) تمر على السير، والذراع الآلية (for) تلتقط صندوقاً تلو الآخر، تلصق عليه علامة (print)، ثم تعيده وتلتقط التالي.",
+                "mistake": "نسيان النقطتين الرأسيتين `:` في نهاية سطر `for`، أو عدم وضع مسافة بادئة (Tab أو 4 مسافات) للأسطر التي تليها. بايثون تعتمد كلياً على المسافات لفهم أين يبدأ التكرار وأين ينتهي.",
+                "pro": "تتميز بايثون هنا بوضوح لغتها الإنجليزية البسيطة مقارنة بـ JavaScript التي تتطلب شروطاً وأقواساً معقدة لعمل حلقة بسيطة `for(let i=0; i<arr.length; i++)`. بايثون تركز على القراءة البشرية المريحة.",
+                "challenge": "اكتب حلقة `for` تمر على قائمة بأسماء 3 فواكه، وتطبع جملة 'أنا أحب فاكهة [اسم الفاكهة]' في كل دورة."
+            },
+            {
+                "title": "10. حساب طول القائمة (len) 📏",
+                "level": "Beginner",
+                "code": "grades = [70, 80, 90, 60, 75]\ncount = len(grades)\nprint(\"Number of elements:\", count)",
+                "concept": "دالة `len()` (وهي اختصار لكلمة Length) تقوم بعملية إحصاء فورية. تُمرر لها قائمة (أو نصاً أو قاموساً)، وتقوم هي بحساب وإرجاع العدد الدقيق للعناصر الموجودة بالداخل. هذا الرقم ضروري جداً برمجياً لاستخدامه في العمليات الحسابية أو لتحديد شروط التوقف، وهو أسرع بكثير من عمل حلقة تكرار لعد العناصر يدوياً.",
+                "realWorld": "عندما يقوم المستخدم بإدخال كلمة مرور جديدة، يستخدم المبرمج دالة `len()` لحساب عدد حروف الكلمة ليتأكد أنها ليست أقل من 8 خانات، كنوع من الفحص الأمني (Validation) قبل تسجيل الدخول.",
+                "breakdown": [
+                    "len(grades): الدالة تنظر داخل قائمة grades وتقوم بالعد. بما أن هناك 5 أرقام، ستتحول هذه الكلمة إلى الرقم 5.",
+                    "count = ...: يتم حفظ الرقم 5 داخل هذا المتغير الجديد.",
+                    "print: تعرض الناتج النهائي بطريقة منسقة للمستخدم."
+                ],
+                "mental": "مثل البواب الآلي الذي يقف على باب مسرح يسجل عدد الأشخاص الذين دخلوا القاعة. يمكنك سؤاله في أي لحظة: 'كم شخصاً بالداخل الآن؟' وسيجيبك برقم فوري.",
+                "mistake": "محاولة تمرير رقم صحيح لدالة `len()`، مثل `len(500)`. هذا سيسبب خطأ تعارض الأنواع (TypeError)، لأن الأرقام ليس لها 'طول' ملموس يمكن عده، بخلاف السلاسل النصية أو القوائم.",
+                "pro": "تذكر دائماً أن هناك فرقاً بين 'الطول' و 'الرقم المرجعي (Index)'. الطول يبدأ العد من 1 (بشكل بشري)، بينما الـ Index يبدأ من 0 (بشكل برمجي). طول القائمة دائماً أكبر من آخر Index برقم واحد.",
+                "challenge": "قم بتمرير اسمك الكامل (كنص بين علامتي تنصيص) داخل دالة `len` لمعرفة عدد الحروف التي يتكون منها اسمك (شاملاً المسافات)."
+            },
+            {
+                "title": "11. دمج المفاهيم لحساب المتوسط الحسابي (Average) ➗",
+                "level": "Intermediate",
+                "code": "grades = [70, 80, 90]\ntotal = 0\nfor grade in grades:\n    total += grade\naverage = total / len(grades)\nprint(\"Average =\", average)",
+                "concept": "هذا الكود هو تطبيق عملي حقيقي لدمج عدة أدوات تعلمناها معاً لبناء خوارزمية مفيدة. المتوسط الحسابي رياضياً هو (مجموع القيم مقسوماً على عددها). برمجياً، نحقق ذلك بإنشاء متغير تراكمي (`total`) ونملؤه باستخدام حلقة `for` (للحصول على المجموع)، ثم نستخدم دالة `len()` (للحصول على العدد)، ونقوم بعملية قسمة رياضية لاستخراج المتوسط وحفظه في متغير جديد.",
+                "realWorld": "لوحات التحكم (Dashboards) في الشركات تعتمد على هذا الكود بالضبط. عندما يُعرض لك 'متوسط الوقت الذي يقضيه الزوار في موقعك'، فإن الكود يجمع كل أوقات الزوار، ويقسمها على عدد الزوار، ليعطيك مؤشراً واضحاً عن أداء موقعك.",
+                "breakdown": [
+                    "total += grade: بعد انتهاء هذه الحلقة، المتغير total سيحتوي على الرقم 240.",
+                    "len(grades): ستقوم بإرجاع العدد 3.",
+                    "total / len(grades): الكمبيوتر سيقسم 240 على 3، وسيكون الناتج 80.0 (بايثون تحول نتيجة القسمة دائماً إلى رقم عشري Float).",
+                    "average = ...: حفظ الناتج النهائي وعرضه."
+                ],
+                "mental": "تخيل أن لديك 3 قطع بيتزا بأحجام متفاوتة. قمت بعجنها كلها معاً (الجمع التراكمي)، ثم قمت بتقطيع العجينة الكبيرة إلى 3 قطع متساوية تماماً (القسمة على الطول). هذا هو المتوسط.",
+                "mistake": "القسمة على قائمة فارغة. إذا كانت `grades = []`، فإن `len()` ستكون صفر. القسمة على صفر في الرياضيات والبرمجة ستؤدي إلى انهيار النظام بخطأ (ZeroDivisionError). يجب دائماً التأكد أن القائمة ليست فارغة قبل القسمة.",
+                "pro": "لتطوير هذا الكود للمحترفين، نستخدم شرطاً احتياطياً هكذا: `if len(grades) > 0: average = sum(grades) / len(grades)` لضمان أمان النظام واستقرار الخادم.",
+                "challenge": "قم بتغيير الأرقام في القائمة لتكون (10، 15، 20) وتأكد أن الكود يخرج المتوسط الصحيح بشكل آلي دون تغيير منطق الكود."
+            },
+            {
+                "title": "12. تجهيز الوعاء: إنشاء قائمة فارغة 🪹",
+                "level": "Beginner",
+                "code": "grades = []\nprint(\"Empty list before inputs:\", grades)",
+                "concept": "برمجياً، لا يتوفر لدينا دائماً البيانات جاهزة في بداية الكود. غالباً ما نحتاج إلى انتظار المستخدم ليدخلها، أو نحتاج لسحبها من قاعدة بيانات عبر الإنترنت. للقيام بذلك، يجب أن نمهد الطريق للنظام بإنشاء قائمة فارغة مبدئياً وتسميتها بمتغير. هذا الإجراء يحجز مساحة في الذاكرة (وعاء فارغ) يمكننا لاحقاً تعبئتها ديناميكياً باستخدام دالة `append`.",
+                "realWorld": "عندما تقوم بفتح مستند وورد جديد، الصفحة تكون بيضاء تماماً (قائمة فارغة). هذا لا يعني أنها بلا فائدة، بل هي مستعدة ومهيأة لاستقبال كلماتك تباعاً أثناء الكتابة.",
+                "breakdown": [
+                    "grades: اختيار اسم المتغير الذي سيعبر عن محتوى المستقبل.",
+                    "=: علامة التخصيص لتسجيل المساحة.",
+                    "[]: أقواس مربعة تفتح وتغلق بدون أي مسافات أو بيانات بداخلها، وهي العلامة القياسية للقائمة الفارغة.",
+                    "print: تطبع `[]` للإشارة لعدم وجود بيانات."
+                ],
+                "mental": "مثل شراء حقيبة مدرسية جديدة فارغة في بداية العام الدراسي. هي الآن خفيفة ولا تحتوي على شيء، ولكن بمرور الأيام ستمتلئ بالكتب والأقلام.",
+                "mistake": "تعريف المتغير بكلمة نصية فارغة `grades = \"\"` بدلاً من الأقواس. هذا يخلق متغيراً نصياً (String) ولن يقبل أي أوامر خاصة بالقوائم مثل الإضافة (append) أو الترتيب (sort) لاحقاً.",
+                "pro": "في الخوارزميات المتقدمة (مثل Web Scraping أو استخراج البيانات)، تعد القوائم الفارغة حجر الزاوية الذي يتم استخدامه لتخزين كل صورة أو رابط يتم العثور عليه في صفحات الويب لتصديره لاحقاً.",
+                "challenge": "قم بإنشاء قائمة فارغة باسم `favorite_movies`، ثم في السطر التالي استخدم دالة `append` لإضافة أول فيلم مفضل لك فيها واطبعها."
+            },
+            {
+                "title": "13. التكرار المحدود وتوليد الأرقام (range) ⏱️",
+                "level": "Beginner",
+                "code": "for i in range(3):\n    print(\"Loop number:\", i)",
+                "concept": "إذا كنت لا تملك قائمة محددة لتكرر عليها، بل تريد فقط تكرار كود معين عدداً (رقمياً) محدداً من المرات، هنا تتدخل دالة `range()`. هذه الدالة تولد سلسلة متتالية وهمية من الأرقام في الذاكرة. نستخدمها غالباً مع حلقة `for` لتعمل كمؤقت (Timer) يتحكم في عدد الدورات المسموحة، حيث يبدأ العد تلقائياً من الصفر وحتى الرقم المحدد (لكنه يقف قبله ولا يطبعه).",
+                "realWorld": "عندما تحدد منبهاً في هاتفك وتقوم بتفعيل خيار الغفوة (Snooze) ليرن '3 مرات' كل 5 دقائق. المنبه يستخدم دالة `range(3)` لضمان عدم إزعاجك للأبد وللتوقف بعد الوصول للحد المطلوب.",
+                "breakdown": [
+                    "range(3): تخبر بايثون بتوليد السلسلة الرقمية 0 ثم 1 ثم 2 (بمجموع 3 خطوات).",
+                    "i: هو اختصار متعارف عليه لـ Index أو Iterator، وهو المتغير الذي يحمل الرقم في كل دورة.",
+                    "print(\"Loop...\", i): ستُطبع 3 مرات، وفي كل مرة يظهر الرقم المصاحب للدورة (0, 1, 2)."
+                ],
+                "mental": "تخيل أنك أعطيت روبوتاً تعليمات صارمة: 'اركض حول الملعب 3 مرات'. سيقوم الروبوت بتتبع لفاته (اللفة 0، اللفة 1، اللفة 2)، وبمجرد وصوله للرقم 3 سيتوقف تماماً عن الركض.",
+                "mistake": "الاعتقاد الخاطئ بأن الكود سيطبع الرقم `3`. بايثون، ومعظم لغات البرمجة، تبدأ العد من الصفر وتتوقف حصرياً (Exclusive) قبل الرقم النهائي. فهم هذه النقطة يجنبك أخطاءً حسابية في المستقبل.",
+                "pro": "دالة `range` تمتلك إمكانيات خفية؛ يمكنك إعطاؤها نقطة بداية ونهاية وخطوة القفز. مثلاً `range(2, 10, 2)` ستولد الأرقام الزوجية (2, 4, 6, 8) فقط! هي أداة رائعة للتلاعب الرياضي.",
+                "challenge": "استخدم `range` لطباعة الأرقام من 0 إلى 4 على التوالي (بإجمالي 5 دورات)."
+            },
+            {
+                "title": "14. استقبال المدخلات الرقمية من المستخدم (int input) 🔢",
+                "level": "Intermediate",
+                "code": "grade = int(input(\"Enter grade: \"))\nprint(\"You entered the number:\", grade)",
+                "concept": "لكي تكون البرامج تفاعلية، يجب أن تستمع للمستخدم. دالة `input()` تتوقف عن تنفيذ البرنامج وتعرض رسالة للمستخدم، ثم تنتظر حتى يكتب شيئاً ويضغط Enter. المشكلة الأساسية هي أن `input()` دائماً ما تستقبل المدخلات على شكل (نصوص Strings)، حتى لو كتب المستخدم أرقاماً. لتتمكن من إجراء عمليات رياضية كجمع الدرجات، يجب تغليف الـ input بداخل دالة التحويل `int()` التي تقوم بتمزيق الغلاف النصي واستخراج الرقم الصحيح الصافي.",
+                "realWorld": "عندما تطلب أوبر وتسجل أنك تريد الركوب من موقعك لموقع يبعد '15' كيلومتر. التطبيق يسأل (Input)، ولكنه يحتاج لتحويل هذا النص إلى رقم (Int) ليستطيع ضربه في التسعيرة ليظهر لك السعر النهائي للرحلة.",
+                "breakdown": [
+                    "input(\"Enter...\"): تطبع رسالة إرشادية وتجمد الشاشة لانتظار الكتابة.",
+                    "int(...): تغلف الدالة السابقة وتترجم النص المكتوب (مثلاً \"90\") إلى رقم حقيقي (90).",
+                    "grade = ...: يتم حفظ الرقم الجاهز للحسابات في الذاكرة.",
+                    "print: تطبع الرقم كإثبات للاستلام."
+                ],
+                "mental": "تخيل أنك تتلقى رسالة مشفرة مكتوبة بلغة لا يفهمها الصراف الآلي (النص). دالة `int` هي المترجم الذي يأخذ الرسالة ويحولها إلى لغة الأرقام المفهومة مالياً قبل إيداعها في الرصيد.",
+                "mistake": "لو أخطأ المستخدم وكتب حروفاً (مثل 'خمسون' أو 'abc') بدلاً من أرقام، ستنهار دالة `int()` وتُوقف البرنامج بخطأ (ValueError). البرامج القوية دائماً تستخدم هيكل (try-except) لمعالجة هذا الخطأ وإعادة سؤال المستخدم بأدب.",
+                "pro": "في الجافاسكريبت، نستخدم `parseInt()` أو نستبق المتغير بعلامة الزائد `+` للحصول على نفس النتيجة. في بايثون، إذا كنت تتوقع أن يدخل المستخدم أرقاماً بكسور عشرية (مثل 90.5)، يجب استبدال `int` بـ `float`.",
+                "challenge": "اكتب كوداً يطلب من المستخدم إدخال عمره، ثم يطبع له عمره في السنة القادمة (بإضافة 1 للرقم المدخل)."
+            },
+            {
+                "title": "15. التعبئة الديناميكية للقوائم (Input + Loop + Append) 📥",
+                "level": "Intermediate",
+                "code": "grades = []\nfor i in range(3):\n    grade = int(input(\"Enter grade: \"))\n    grades.append(grade)\nprint(\"Final grades list:\", grades)",
+                "concept": "هذا الكود يمثل انتقالك من مبرمج مبتدئ يكتب البيانات بيده، إلى مبرمج يصنع أنظمة ديناميكية حية. هنا نقوم بدمج 3 مفاهيم: إنشاء الوعاء (القائمة الفارغة)، تحديد عدد المدخلات (التكرار بـ range)، وأخذ المدخلات وإلحاقها فوراً بالوعاء (input & append). النتيجة هي قائمة يتم بناؤها تدريجياً أثناء عمل البرنامج وبمشاركة مباشرة من المستخدم النهائي.",
+                "realWorld": "هذه هي نفس الفكرة المستخدمة في أنظمة تسجيل درجات الطلاب للمدرسين. النظام يسألك 'أدخل درجة الطالب الأول'، ثم يحفظها، ويسألك عن 'الثاني'، وهكذا حتى تنتهي من الفصل بالكامل ويصبح السجل الرقمي جاهزاً للاعتماد.",
+                "breakdown": [
+                    "grades = []: قائمة فارغة جاهزة للاستقبال.",
+                    "range(3): تضبط الدائرة لتتكرر 3 مرات بالضبط.",
+                    "grade = int(input): في كل دورة يتم التوقف وانتظار الإدخال وتحويله لرقم.",
+                    "grades.append(grade): الرقم المدخل حديثاً يتم دفعه لآخر القائمة.",
+                    "print: بعد انتهاء الـ 3 دورات تماماً، تُطبع القائمة ككتلة واحدة ممتلئة."
+                ],
+                "mental": "مثل السير في الممرات بين أرفف سوبر ماركت وفي يدك سلة فارغة. تتوقف (input)، تلتقط منتجاً يعجبك وتضعه في السلة (append). تكرر هذا الأمر عدة مرات (loop) حتى تصل لخط الدفع حيث تضع السلة بأكملها أمام الكاشير (print).",
+                "mistake": "أخطر خطأ هنا هو وضع تعريف القائمة الفارغة `grades = []` داخل حلقة التكرار أسفل الـ for. إذا فعلت ذلك، فإن البرنامج سينسى العناصر القديمة في كل دورة ويفرغ السلة، وفي النهاية ستجد القائمة تحتوي على العنصر الأخير فقط الذي تم إدخاله.",
+                "pro": "تحديد التكرار برقم ثابت مثل `range(3)` قد يكون مزعجاً إذا لم يكن المستخدم يعرف عدد الطلاب مسبقاً. يمكن تطوير ذلك باستخدام حلقة `while` تتوقف عندما يكتب المستخدم كلمة (done).",
+                "challenge": "قم بتعديل الكود ليطلب من المستخدم إدخال 5 أسماء (نصوص) لأصدقائه بدلاً من الدرجات، وقم بحفظها في قائمة واطبعها."
+            },
+            {
+                "title": "16. استخراج القيمة العظمى الجاهزة (max) 🔼",
+                "level": "Beginner",
+                "code": "grades = [70, 80, 90, 60, 75]\nhighest = max(grades)\nprint(\"Maximum grade is:\", highest)",
+                "concept": "توفر بايثون مجموعة من الدوال المدمجة (Built-in Functions) التي توفر عليك مئات السطور من الأكواد. دالة `max()` تقوم بفحص محتويات هيكل البيانات (مثل القائمة) وتمر عليها عنصراً عنصراً في الكواليس، وتقارنها ببعضها البعض، لتعيد لك في النهاية أكبر رقم موجود. وإذا تم تمرير نصوص لها، فإنها تعيد الكلمة التي تأتي أخيراً في الترتيب الأبجدي.",
+                "realWorld": "في لوحة تحكم ألعاب الفيديو (Leaderboards)، كيف يحدد النظام صاحب المركز الأول ليعرض صورته في الأعلى؟ النظام يأخذ قائمة نقاط كل اللاعبين ويمررها لدالة `max()` ليظهر اللاعب صاحب أعلى نقاط (High Score).",
+                "breakdown": [
+                    "max(grades): تستقبل القائمة وتقوم بآلية بحث سريعة جداً لمقارنة القيم (70 مع 80 الأكبر 80، 80 مع 90 الأكبر 90... وهكذا).",
+                    "highest = ...: يتم تخزين الرقم 90 في المتغير.",
+                    "print: تطبع الجملة التوضيحية وبجانبها القيمة المستخرجة."
+                ],
+                "mental": "تخيل أنك حكم في مسابقة لرمي الجلة. تقوم بتسجيل مسافة كل رمية في ورقتك. في النهاية، بنظرة واحدة على الورقة تحدد أبعد مسافة لتعلن الفائز.",
+                "mistake": "استخدام دالة `max()` على قائمة تحتوي على مزيج عشوائي من النصوص والأرقام `[1, 'Ahmed']` سيؤدي حتماً لانهيار البرنامج (TypeError) لأن بايثون تستحيل عليها مقارنة وزن الحروف بوزن الأرقام لمعرفة الأكبر.",
+                "pro": "رغم سهولة الدالة، يفضل للمبتدئين محاولة كتابة خوارزمية إيجاد الأكبر يدوياً (عبر حلقة for وشرط if) لتقوية المنطق البرمجي لديهم (Problem Solving). دالة `max` تستخدم نفس المنطق الداخلي ولكنها مكتوبة بلغة C لتكون أسرع.",
+                "challenge": "استخدم `max()` على قائمة تحتوي على الكلمات ['apple', 'zebra', 'banana'] واكتشف أي الكلمات تعتبر 'الأكبر' في بايثون."
+            },
+            {
+                "title": "17. استخراج القيمة الصغرى الجاهزة (min) 🔽",
+                "level": "Beginner",
+                "code": "grades = [70, 80, 90, 60, 75]\nlowest = min(grades)\nprint(\"Minimum grade is:\", lowest)",
+                "concept": "دالة `min()` هي الوجه الآخر لعملة max. وظيفتها استكشاف القائمة واستخراج أصغر قيمة رقمية، أو الكلمة التي تأتي أولاً في الترتيب الأبجدي (الأقرب لحرف الـ A). تعمل الدالة بكفاءة عالية على القوائم الضخمة دون الحاجة لكتابة حلقات تكرار طويلة، وهي مثالية للتحليل المالي والإحصائي السريع.",
+                "realWorld": "عندما تستخدم تطبيقاً مثل Skyscanner للبحث عن تذاكر طيران. التطبيق يجلب مئات الأسعار من شركات مختلفة ويضعها في قائمة، ثم يستخدم دالة مشابهة لـ `min()` ليعرض لك في الشريط العلوي 'أرخص تذكرة متاحة'.",
+                "breakdown": [
+                    "min(grades): تبحث في كل الأرقام حتى تجد الرقم 60 وتقر بأنه الأصغر.",
+                    "lowest = ...: حفظ القيمة الناتجة.",
+                    "print: إظهار النتيجة للمستخدم كمعلومة مفيدة."
+                ],
+                "mental": "تخيل أنك تبحث في محفظتك عن فكة (أصغر عملة معدنية) لتدفع بقشيشاً. أنت تمر بعينيك على كل العملات وتستبعد الكبيرة حتى تمسك بالعملة الأصغر قيمة.",
+                "mistake": "تمرير قائمة فارغة لدالة `min()` أو `max()` سيؤدي إلى خطأ (ValueError). تأكد دائماً أن وعاء البيانات يحتوي على عنصر واحد على الأقل قبل إرساله لهذه الدوال للبحث فيه.",
+                "pro": "يمكنك تمرير المتغيرات مباشرة للدالة بدلاً من قائمة، هكذا: `min(10, 5, 20)` وستعيد الرقم 5 مباشرة. هذه طريقة مختصرة للمقارنة السريعة بين عدة متغيرات.",
+                "challenge": "اطلب من المستخدم إدخال 3 أرقام مختلفة، ثم استخدم `min()` لطباعة أصغر رقم أدخله."
+            },
+            {
+                "title": "18. استقبال المدخلات متعددة الأنواع في سياق واحد 🎭",
+                "level": "Intermediate",
+                "code": "name = input(\"Enter student name: \")\ndegree = int(input(\"Enter student degree: \"))\nprint(\"Result:\", name, \"scored\", degree)",
+                "concept": "البرامج الحقيقية لا تتعامل مع نوع بيانات واحد فقط. في نفس السكريبت، قد نحتاج لمعلومات تعريفية (نصوص) ومعلومات كمية (أرقام). السر هنا يكمن في فهمك كمرمج متى تترك `input()` كما هي لجمع النصوص، ومتى تقوم بتغليفها بـ `int()` لتفعيل خواصها الحسابية. دمج هذه الأنواع لاحقاً في سطر طباعة واحد يسمى (String Concatenation أو الدمج بالفاصلة).",
+                "realWorld": "مثل الاستمارات الإلكترونية لفتح حساب بنكي. خانة (الاسم الأول) تتقبل منك الحروف كنص وتتركها كما هي لتطبعها على بطاقتك. ولكن خانة (الراتب الشهري) تقوم بتحويل ما أدخلته لرقم مخفي لتقييم الحد الائتماني لبطاقتك.",
+                "breakdown": [
+                    "name = input(...): تنتظر إدخال النص، وتقبله فوراً كـ (String) دون تعديل.",
+                    "degree = int(input(...)): تنتظر الإدخال، وتجبره على التحول إلى (Integer).",
+                    "print(..., name, ...): دالة الطباعة هنا تأخذ متغيرات مفصولة بفاصلة `,`، وتقوم بدمجها تلقائياً مع وضع مسافات بينها لتبدو كجملة بشرية مقروءة."
+                ],
+                "mental": "مثل موظف الجوازات الذي يسألك عن 'اسمك' فيكتبه في الدفتر، ثم يسألك عن 'عمرك' ويكتبه في خانة الأرقام. المعلوماتان تخصان شخصاً واحداً لكن طبيعتهما مختلفة.",
+                "mistake": "إذا نسي المستخدم وكتب اسمه في خانة الدرجة، سيتحطم البرنامج بسبب الـ `int`. وللأسف، محاولة دمج نص ورقم بشكل مباشر بعلامة الزائد (+) في دالة الطباعة هكذا `print(name + degree)` سيؤدي أيضاً لخطأ (TypeError). الفاصلة (,) هي الحل السحري الآمن للدمج.",
+                "pro": "المدخلات (Inputs) القادمة من المستخدم هي أخطر جزء في أي تطبيق ويب. كمطور متقدم، ستتعلم لاحقاً كيفية 'تطهير المدخلات (Sanitization)' للتأكد من أن المستخدم لم يدخل كوداً خبيثاً (SQL Injection) بدلاً من اسمه.",
+                "challenge": "اكتب كوداً يطلب من المستخدم إدخال 'اسم المنتج' و 'سعره'، ثم اطبعهما معاً بشكل فاتورة."
+            },
+            {
+                "title": "19. القوائم المتداخلة ثنائية الأبعاد (2D Lists) 🏢",
+                "level": "Advanced",
+                "code": "students = []\nstudents.append([\"Ali\", 90])\nstudents.append([\"Sara\", 85])\nprint(students)",
+                "concept": "هنا ندخل إلى عالم البيانات المتقدم. القائمة ثنائية الأبعاد هي ببساطة 'قائمة كبيرة تحتوي بداخلها على قوائم صغيرة'. بدلاً من أن يكون كل عنصر عبارة عن رقم أو نص فردي، يصبح كل عنصر عبارة عن مجموعة مترابطة بحد ذاتها (مثل بيانات طالب كاملة). هذا الهيكل يعوض غياب جداول البيانات المباشرة، ويسمح بربط البيانات المختلفة جنباً إلى جنب بشكل هيكلي يسهل التعامل معه.",
+                "realWorld": "عندما تفتح ملف إكسيل (Excel) لتسجيل الحضور والانصراف، فكل 'صف (Row)' في الجدول يحتوي على أعمدة متعددة (الاسم، وقت الحضور، الحالة). القائمة 2D هي التمثيل البرمجي الحرفي لملفات الإكسيل.",
+                "breakdown": [
+                    "students = []: القائمة الرئيسية الضخمة (الجدول).",
+                    "append([\"Ali\", 90]): لاحظ الأقواس المربعة الداخلية! نحن لا نمرر عنصرين للـ append (لأنها لا تقبل ذلك)، نحن نمرر (قائمة واحدة صغيرة) كعنصر واحد متكامل.",
+                    "print: النتيجة [['Ali', 90], ['Sara', 85]]. لاحظ الأقواس المزدوجة في البداية والنهاية التي تدل على التعقيد الهيكلي."
+                ],
+                "mental": "تخيل فندقاً كبيراً (القائمة الرئيسية). كل طابق يحتوي على شقق. وعندما تفتح باب إحدى الشقق (القائمة الفرعية)، تجد بداخلها أشخاصاً وأثاثاً. للوصول لشخص معين، يجب أن تعرف رقم شقته أولاً.",
+                "mistake": "نسيان الأقواس المربعة الداخلية، وكتابة `append(\"Ali\", 90)`. هذا سيؤدي لخطأ يخبرك بأن الدالة تستقبل معاملاً واحداً فقط. الأقواس المربعة تغلفهما في 'حزمة' واحدة ليقبلهما النظام.",
+                "pro": "هذا الهيكل هو الأساس الذي بُنيت عليه مكتبات علوم البيانات العملاقة مثل (Pandas) و (NumPy) في بايثون للتعامل مع المصفوفات (Matrices) والذكاء الاصطناعي.",
+                "challenge": "قم بإنشاء قائمة ثنائية الأبعاد تحتوي على أسماء 3 دول وعواصمها، واطبعها بالكامل."
+            },
+            {
+                "title": "20. دمج المدخلات وتكوين قوائم ثنائية ديناميكية 🖨️",
+                "level": "Advanced",
+                "code": "students = []\nfor i in range(2):\n    name = input(\"Name: \")\n    degree = int(input(\"Degree: \"))\n    students.append([name, degree])\nprint(\"Database:\", students)",
+                "concept": "هذا هو التطور الطبيعي للكود السابق. بدلاً من إدخال القوائم الفرعية يدوياً (Hardcoding)، نستخدم حلقة التكرار لأخذ بيانات متفرقة من المستخدم، وتغليف هذه البيانات في قائمة صغيرة (سجل)، ثم إضافتها للقائمة الرئيسية (الجدول). هذا الكود بمثابة بناء قاعدة بيانات مصغرة (Mini Database) تعيش في الذاكرة العشوائية أثناء تشغيل السكريبت.",
+                "realWorld": "في أي نظام حجز تذاكر سينما للمجموعات، يسألك النظام عن تفاصيل كل شخص (اسمه، نوع تذكرته، رقم مقعده). النظام يأخذ هذه التفاصيل لكل شخص ويجمعها في سجل فرعي، ويحفظ جميع السجلات في حجز واحد كبير لتصدير الفاتورة.",
+                "breakdown": [
+                    "for i in range(2): تحديد عدد السجلات التي سنجمعها (طالبين).",
+                    "name / degree: استقبال المدخلات وتصنيف أنواعها في متغيرات مؤقتة.",
+                    "append([name, degree]): لحظة السحر؛ أخذنا المتغيرين، أحطناهما بأقواس لإنشاء القائمة الفرعية، ودفعناهما للجدول الرئيسي.",
+                    "الخطوات تتكرر وتنمو القائمة الرئيسية."
+                ],
+                "mental": "مثل موظف الموارد البشرية الذي يعقد مقابلات عمل. يدخل المرشح، يسجل الموظف بياناته في 'ملف ورقي صغير' (القائمة الفرعية)، ثم يضع هذا الملف في 'الدرج الكبير' (القائمة الرئيسية)، وينادي على المرشح التالي.",
+                "mistake": "استخدام الأقواس العادية للتغليف هكذا `append((name, degree))`. هذا سيصنع (Tuple) وهو غير قابل للتعديل. رغم أنه قد ينجح مبدئياً، إلا أنه سيمنعك من تعديل درجة الطالب في المستقبل إذا أردت ذلك.",
+                "pro": "عندما يكبر حجم المشروع، يفضل استبدال القوائم الفرعية بـ (القواميس Dictionaries) لربط كل قيمة باسم محدد (Key)، مما يقلل احتمالية التباس الدرجة بالاسم.",
+                "challenge": "اكتب كوداً يجمع أسماء 3 منتجات وأسعارها من المستخدم، ويكون قائمة ثنائية الأبعاد كفاتورة مشتريات واطبعها."
+            },
+            {
+                "title": "21. التكرار لاستخراج وتفكيك القوائم ثنائية الأبعاد 🔍",
+                "level": "Advanced",
+                "code": "students = [[\"Ahmed\", 80], [\"Sara\", 40]]\nfor student in students:\n    print(\"Current Record:\", student)",
+                "concept": "عند التعامل مع القوائم المتداخلة، فإن حلقة التكرار `for` تتصرف بناءً على المستوى الذي تقف فيه. عندما تمر على القائمة الرئيسية الكبرى، فهي لا ترى الأسماء والأرقام كعناصر فردية، بل ترى (القوائم الفرعية) كعناصر متكاملة. لذا، في كل دورة، المتغير المؤقت يأخذ محتوى القائمة الفرعية بالكامل كسجل واحد.",
+                "realWorld": "عند قراءة بيانات العملاء المسجلة في قاعدة البيانات الخاصة بك לעرضها في جدول (HTML Table) على موقعك. أنت تمر على كل 'عميل' ككتلة واحدة (بكل بياناته)، لتطبعها في صف جديد في الجدول.",
+                "breakdown": [
+                    "students: يحتوي على عنصرين، كل عنصر هو قائمة مصغرة.",
+                    "for student in students:: في الدورة الأولى، المتغير student سيمتلك القيمة `['Ahmed', 80]`.",
+                    "في الدورة الثانية، سيمتلك المتغير القيمة `['Sara', 40]`.",
+                    "print: تطبع القوائم الفرعية كما هي بأقواسها في أسطر منفصلة."
+                ],
+                "mental": "تخيل أنك فتحت درج ملفات به ملفات بلاستيكية شفافة. كل ملف يحتوي على عدة أوراق تخص مريضاً. عند سحب الملف من الدرج، أنت تسحب (الملف ككل) وليس ورقة ورقة. هذا الكود يسحب الملفات.",
+                "mistake": "توقع أن هذه الحلقة ستطبع 'Ahmed' في سطر، ثم '80' في سطر آخر. لتفصيل البيانات الفردية داخل القوائم الفرعية، ستحتاج إما للوصول عبر الأرقام المرجعية (Indexing) أو عمل حلقة تكرار متداخلة (Nested Loop) وهذا موضوع متقدم.",
+                "pro": "اختيار اسم المتغير المؤقت بعناية (student المفرد من students الجمع) هو من أفضل ممارسات (Clean Code) لأنه يجعل الكود يقرأ كالجملة الإنجليزية الواضحة ويسهل صيانته.",
+                "challenge": "قم بتمرير القائمة 2D التي صنعتها للدول والعواصم في حلقة تكرار لتطبع كل دولة وعاصمتها كقائمة منفصلة في سطر جديد."
+            },
+            {
+                "title": "22. الوصول الدقيق للعناصر عبر الرقم المرجعي (Indexing) 🎯",
+                "level": "Advanced",
+                "code": "students = [[\"Ahmed\", 80], [\"Sara\", 40]]\nfor student in students:\n    print(\"Name:\", student[0], \"- Degree:\", student[1])",
+                "concept": "بمجرد سحب القائمة الفرعية باستخدام حلقة التكرار، يمكننا تفكيكها و استخراج العناصر الدقيقة الموجودة بداخلها. يتم ذلك عبر استخدام الرقم المرجعي (Index) بين أقواس مربعة. بما أن كل قائمة فرعية صممت بنمط ثابت (الاسم أولاً، الدرجة ثانياً)، فإن الرقم [0] سيشير دائماً للاسم، والرقم [1] سيشير دائماً للدرجة. هذا يعطينا القدرة على تنسيق المخرجات بشكل جمالي ومقروء.",
+                "realWorld": "في الدرس التفاعلي الذي تبرمجه، عندما تريد عرض نتيجة الطالب بطريقة جذابة عبر واجهة المستخدم، ستقوم بفصل الاسم لوضعه بخط عريض (Bold)، والدرجة بجواره بلون مختلف.",
+                "breakdown": [
+                    "student[0]: يطلب من بايثون النظر داخل السجل الحالي وجلب العنصر الموجود في الخانة الأولى (الاسم).",
+                    "student[1]: يجلب العنصر الموجود في الخانة الثانية (الدرجة).",
+                    "print: تدمج الكلمات الثابتة مع المتغيرات المستخرجة لطباعة: Name: Ahmed - Degree: 80."
+                ],
+                "mental": "مثل النظر لبطاقة الهوية الوطنية للموظف؛ أنت تعرف مسبقاً أن الخانة العلوية (0) هي الاسم، والخانة السفلية (1) هي المسمى الوظيفي. أنت فقط توجه نظرك للمكان الصحيح.",
+                "mistake": "استخدام Index يتجاوز طول القائمة الفرعية. مثلاً لو كتبت `student[2]` في الكود السابق، سينهار البرنامج بخطأ (IndexError: list index out of range) لأن القائمة الفرعية تحتوي على عنصرين فقط (0 و 1).",
+                "pro": "في بايثون الحديثة، هناك طريقة أكثر احترافية وأناقة لتفكيك القوائم مباشرة تسمى (Tuple Unpacking). يمكنك كتابة الكود هكذا: `for name, degree in students: print(name, degree)` لتختصر الأقواس المربعة تماماً.",
+                "challenge": "اكتب كوداً يطبع (الدرجة فقط) بجوارها كلمة 'points' لكل طالب من القائمة السابقة دون طباعة الأسماء."
+            },
+            {
+                "title": "23. دمج الشروط المنطقية داخل حلقات التكرار (If inside For) ⚖️",
+                "level": "Intermediate",
+                "code": "students = [[\"Ahmed\", 80], [\"Sara\", 40]]\nfor student in students:\n    if student[1] >= 50:\n        print(student[0], \"is Passed 🎉\")\n    else:\n        print(student[0], \"is Failed 😢\")",
+                "concept": "هذا الكود هو حجر الأساس لأي نظام قواعد أعمال (Business Logic). هنا نقوم بدمج التكرار (لتشغيل الكود على كل السجلات) مع العبارات الشرطية `if/else` (لاتخاذ قرار محدد بناءً على بيانات كل سجل). نحن نستخدم الـ Index للوصول للدرجة، ونختبرها، وبناءً على النتيجة ننفذ كوداً مختلفاً ونطبع حالة كل شخص بشكل منفرد.",
+                "realWorld": "عندما يقوم سكريبت جامعي آلي بتصحيح آلاف الامتحانات للطلاب. السكريبت يمر على جميع الطلاب، يقارن درجتهم بدرجة النجاح، وإذا كانوا ناجحين يصدر لهم شهادة (PDF)، وإذا رسبوا يرسل لهم رسالة تنبيه عبر الإيميل لإعادة التسجيل.",
+                "breakdown": [
+                    "if student[1] >= 50: الشرط يتفقد الرقم الموجود في الخانة الثانية. علامة (>=) تعني أكبر من أو يساوي.",
+                    "print(...): إذا تحقق الشرط، تُطبع رسالة النجاح ويتم تجاهل `else`.",
+                    "else: إذا كان الشرط كاذباً (درجة سارة 40)، تنتقل بايثون فوراً لتنفيذ كود الرسوب.",
+                    "student[0]: نستخدمها لطباعة اسم الشخص المعني بالقرار."
+                ],
+                "mental": "مثل وقوف حارس عند باب قاعة السينما، يطلب من كل شخص يمر (for loop) إظهار تذكرته (student[1]). إذا كانت التذكرة صالحة يسمح له بالدخول (if)، وإلا يمنعه ويوجهه لشباك التذاكر (else).",
+                "mistake": "نسيان تحويل الإدخال إلى رقم أثناء التعبئة (في الكود السابق)، ومحاولة تطبيق عبارة (أكبر من) على نص `if \"80\" >= 50:`. هذا سيسبب خطأ تعارض الأنواع (TypeError). الشروط الرياضية تعمل فقط مع الأرقام الحقيقية.",
+                "pro": "يمكنك استخدام الشروط لتصفية البيانات (Filtering). فمثلاً، بدلاً من الطباعة، يمكنك إضافة الناجحين فقط إلى قائمة جديدة فارغة تسمى `passed_students` للتعامل معهم بشكل منفصل.",
+                "challenge": "قم بتعديل الكود ليطبع اسم الطالب (فقط إذا كانت درجته أكبر من 85) بعبارة 'طالب متميز'، وتجاهل بقية الطلاب (لا تستخدم else)."
+            },
+            {
+                "title": "24. الحلقة اللانهائية واستدامة تشغيل الكود (while True) ♾️",
+                "level": "Intermediate",
+                "code": "count = 0\nwhile True:\n    print(\"Hello\", count)\n    count += 1\n    if count == 3:\n        break",
+                "concept": "حلقة `while` تعتمد في عملها على شرط يجب أن يكون صحيحاً (True) لتستمر. الكلمة المفتاحية `True` هي حقيقة ثابتة لا تتغير، مما يجعل هذه الحلقة تدور بشكل لا نهائي من تلقاء نفسها وتمنع البرنامج من الإغلاق. لكي لا ينفجر الجهاز وتنفد موارده، نستخدم عبارة `if` بداخلها لتقييم حالة معينة، وإذا تحققت هذه الحالة، نستخدم زر الإجهاض الطارئ `break` لتدمير الحلقة والخروج منها.",
+                "realWorld": "جميع تطبيقات الويب وبرامج سطح المكتب وألعاب الفيديو تعمل بحلقة لانهائية في الخلفية. اللعبة تظل تعمل وتستقبل نقراتك وتحدث الشاشة باستمرار، ولا تتوقف إلا عندما تضغط أنت على زر 'Exit' (الذي يقوم بدوره بتنفيذ أمر break).",
+                "breakdown": [
+                    "while True:: يفتح الباب للدوران الأبدي.",
+                    "count += 1: عداد تصاعدي ضروري لكي تتغير القيمة مع كل دورة وتصل لشرط التوقف.",
+                    "if count == 3:: مراقب يعمل مع كل دورة ليفحص هل وصلنا للحد المطلوب؟",
+                    "break: الأمر الذي يجبر الحلقة على التوقف والقفز للأسطر التي تليها."
+                ],
+                "mental": "تخيل أنك تركب عجلة الملاهي الدوارة. العجلة مصممة لتدور للأبد باستخدام محرك مستمر (while True). ولكن هناك مستشعر (if) يقيس الوقت، وبمجرد مرور 5 دقائق، يقوم بتفعيل المكابح (break) لإنزال الركاب.",
+                "mistake": "نسيان وضع أمر `break` تماماً، أو وضع شرط `if` لا يتحقق أبداً (مثلاً `if count == -1`). سيؤدي هذا لتجميد البرنامج واستهلاك ذاكرة الـ RAM والـ CPU حتى ينهار الجهاز، وتعرف هذه الحالة بالكارثة (Infinite Loop).",
+                "pro": "يمكن استخدام `while` مع الشروط العادية بدون `break` هكذا: `while count < 3:`، ولكن نمط `while True` مع `break` أصبح الممارسة الأفضل لبناء الواجهات النصية لأنه يعطي مرونة أكبر لتحديد متى وأين يتم كسر الحلقة.",
+                "challenge": "اصنع حلقة `while True` تسأل المستخدم عن اسمه، ولا تتوقف إلا إذا كتب المستخدم كلمة 'exit'."
+            },
+            {
+                "title": "25. بناء واجهة مستخدم نصية تفاعلية (CLI Menu) 📋",
+                "level": "Intermediate",
+                "code": "while True:\n    print(\"\\n--- Menu ---\")\n    print(\"1. Add student\")\n    print(\"2. Show students\")\n    print(\"3. Exit\")\n    choice = input(\"Choose an option: \")\n    if choice == \"3\":\n        break",
+                "concept": "هذا الكود هو التطبيق الحقيقي للحلقات اللانهائية في بناء برامج موجهة للمستخدم (Command Line Interface). نستخدم الحلقة لضمان أن 'قائمة الاختيارات (Menu)' تظل ظاهرة للمستخدم ولا يغلق البرنامج بمجرد تنفيذ مهمة واحدة. نطبع الاختيارات، نأخذ الإدخال، ثم نقيمه. هذه القائمة تستمر في الظهور بعد كل تفاعل حتى يختار المستخدم الخروج بملء إرادته.",
+                "realWorld": "شاشات ماكينات الصراف الآلي (ATM) مصممة بهذا الشكل تماماً. تعرض لك الخدمات (سحب، إيداع، رصيد). تختار 'سحب'، تخرج لك النقود، ثم تعود للشاشة الرئيسية لتسألك إن كنت تريد عملية أخرى. وتظل هكذا حتى تضغط 'إنهاء'.",
+                "breakdown": [
+                    "print(\"\\n...\"): الرمز `\\n` يقوم بعمل سطر جديد فارغ ليفصل المنيو عن المخرجات السابقة لتكون الشاشة نظيفة.",
+                    "تتوالى طباعة الاختيارات المرقمة لتوجيه المستخدم.",
+                    "choice = input(...): ينتظر السكريبت إدخال المستخدم لرقم الخدمة المطلوبة ويحفظه كنص.",
+                    "if choice == \"3\": break: إذا اختار زر الخروج، تنكسر الحلقة وينتهي البرنامج بسلام."
+                ],
+                "mental": "مثل التحدث مع روبوت خدمة عملاء عبر الهاتف: 'اضغط 1 للمبيعات، 2 للدعم'. الروبوت يظل يعيد القائمة حتى تختار ما تريد، وإذا أنهيت المكالمة يغلق الخط.",
+                "mistake": "عدم استخدام دالة `input()` لانتظار المستخدم، والاعتماد على متغير ثابت. هذا سيجعل الحلقة تطبع المنيو بسرعة مجنونة آلاف المرات في الثانية ولن تتمكن من إيقافها إلا بإغلاق المحرر.",
+                "pro": "يمكنك استخدام مكتبات متقدمة مثل (Colorama) في بايثون لتلوين نصوص المنيو باللون الأخضر والأحمر لجعلها تبدو كبرنامج احترافي في واجهة الأوامر (Terminal).",
+                "challenge": "أضف خياراً رابعاً للقائمة لـ 'تعديل درجة طالب'، واجعل المستخدم يخرج بالضغط على رقم '4' بدلاً من '3'."
+            },
+            {
+                "title": "26. التعامل مع الخيارات وتوجيه التدفق (if/elif/else) 🧐",
+                "level": "Intermediate",
+                "code": "choice = input(\"Choose (1, 2, 3): \")\nif choice == \"1\":\n    print(\"Logic to Add Student...\")\nelif choice == \"2\":\n    print(\"Logic to Show Students...\")\nelif choice == \"3\":\n    print(\"Exiting System...\")\nelse:\n    print(\"Invalid choice, try again.\")",
+                "concept": "لتشغيل المنيو السابقة، نحتاج لـ 'توجيه' البرنامج لمهام مختلفة حسب اختيار المستخدم. هنا تتدخل عائلة الشروط المتسلسلة. يبدأ البرنامج بالـ `if` لفحص الاحتمال الأول. إذا كان خاطئاً، ينتقل لـ `elif` (Else-If) لفحص الاحتمال الثاني، وهكذا. وإذا لم يتطابق إدخال المستخدم مع أي من الاختيارات المتاحة، يعمل قسم `else` كشبكة أمان لاصطياد الأخطاء وطباعة رسالة تنبيه.",
+                "realWorld": "في تطوير الويب التفاعلي للدرس، عندما يضغط الطالب على الزر الأيمن الماوس (Right Click)، المبرمج يكتب كوداً يوجه النظام: إذا ضغط الزر الأيسر، افتح الرابط (if)، إذا ضغط الزر الأيمن، اعرض القائمة المنسدلة (elif)، وإذا استخدم عجلة الماوس، قم بالتمرير (elif).",
+                "breakdown": [
+                    "if choice == \"1\":: التحقق من التطابق التام.",
+                    "elif choice == \"2\":: يتم فحصها فقط إذا فشل الشرط الأول. هذا يوفر طاقة المعالج ولا يضطره لفحص جميع الشروط.",
+                    "else:: تعمل كحالة افتراضية نهائية إذا قام المستخدم بكتابة حرف أو رقم غريب غير متوقع."
+                ],
+                "mental": "كأنك تقف في محطة قطارات ضخمة، وهناك موظف توجيه يقرأ تذكرتك؛ إذا كان مكتوباً عليها (إسكندرية) يوجهك للرصيف 1، وإذا (أسوان) للرصيف 2. وإذا كانت التذكرة ممزقة وغير مفهومة، يوجهك لمكتب الشكاوى (else).",
+                "mistake": "مقارنة متغير `choice` برقم حقيقي هكذا `if choice == 1:` بدون علامات التنصيص. دالة `input` تعيد نصوصاً (Strings) دائماً. مقارنة النص برقم ستكون خاطئة دائماً (False) ولن تعمل المنيو إطلاقاً.",
+                "pro": "في الإصدارات الحديثة من بايثون (3.10 وما بعدها)، تم إضافة ميزة رائعة تسمى `match/case` وهي بديل أنظف بكثير وأكثر احترافية للـ `if/elif` المتعددة، وهي تشبه تماماً جملة `switch` الشهيرة في الجافاسكريبت ولغة C.",
+                "challenge": "اكتب كوداً يطلب من المستخدم إدخال كلمة المرور. إذا أدخل 'admin' اطبع 'Welcome'، وإلا اطبع 'Access Denied' مستخدماً if و else."
+            },
+            {
+                "title": "27. كسر الحلقات بشكل قاطع (break) 🛑",
+                "level": "Beginner",
+                "code": "while True:\n    answer = input(\"What is 5 + 5? \")\n    if answer == \"10\":\n        print(\"Correct!\")\n        break\n    print(\"Wrong. Try again.\")\nprint(\"Game Over.\")",
+                "concept": "أمر `break` هو أداة الهروب المطلقة في بايثون. عند تنفيذه داخل أي حلقة تكرار (سواء `for` أو `while`)، يقوم بتدمير الحلقة فوراً والقفز بالبرنامج إلى السطر الذي يلي الحلقة مباشرة، متجاهلاً أي دورات متبقية أو أي أكواد مكتوبة تحته داخل الحلقة. يُستخدم غالباً لإنهاء عمليات البحث بمجرد العثور على الهدف، أو لإغلاق البرامج.",
+                "realWorld": "عندما تستخدم تطبيق البوصلة للبحث عن اتجاه القبلة، التطبيق يستمر في تدوير مؤشر البحث. وبمجرد تطابق الإحداثيات (الهدف)، يقوم التطبيق بعمل `break` للبحث، ويظهر لك علامة خضراء ثابتة ليدلك على الاتجاه الصحيح.",
+                "breakdown": [
+                    "if answer == \"10\":: فحص الإجابة الصحيحة.",
+                    "break: إذا تحقق الشرط، سيتم تنشيط الكسر. السطر التالي (الطباعة بالخطأ) لن يتم تنفيذه إطلاقاً للمستخدم الذي أجاب بشكل صحيح.",
+                    "البرنامج سيخرج من مسافة الـ while ويبدأ بتنفيذ أمر `print(\"Game Over.\")`."
+                ],
+                "mental": "تخيل أنك تلعب لعبة المتاهة، وأنت تدور فيها منذ ساعات (حلقة التكرار). فجأة، تعثر على باب الخروج (شرط تحقق). ستفتح الباب وتهرب للخارج (break) ولن تكمل الدوران في المتاهة بعد الآن.",
+                "mistake": "كتابة أمر `break` خارج أي حلقة تكرار (مثلاً في سطر عادي أو داخل دالة فقط بدون for/while). سيعطيك المحرر خطأً صريحاً (SyntaxError: 'break' outside loop)، فهو أمر لا معنى له خارج سياق الدوران.",
+                "pro": "يوجد أمر آخر يعكسه يسمى `continue`. بدلاً من كسر الحلقة وتدميرها، أمر `continue` يتجاهل الدورة الحالية فقط ويقفز للدورة التي تليها فوراً. يستخدم لتخطي قيم معينة لا تريد معالجتها.",
+                "challenge": "استخدم حلقة `for` لتمر على الأرقام من 1 إلى 100. ضع شرطاً بداخلها يقوم بعمل `break` ويتوقف عن الطباعة بمجرد وصول الرقم إلى 7."
+            },
+            {
+                "title": "28. التغليف البرمجي: إنشاء الدوال (Functions) ⚙️",
+                "level": "Intermediate",
+                "code": "def say_hello(name):\n    print(\"Welcome, \" + name + \"! 🚀\")\n\nsay_hello(\"Ahmed\")\nsay_hello(\"Sara\")",
+                "concept": "الدالة (Function) هي قلب البرمجة الحديثة ومبدأها الأهم: لا تكرر نفسك (DRY). الدالة عبارة عن كتلة من الأكواد يتم تغليفها بداخل صندوق، وإعطاؤها اسماً مميزاً. هذا الصندوق لا يعمل من تلقاء نفسه، بل يظل نائماً في الذاكرة حتى تقوم أنت بمناداته (استدعائه) بالاسم. ميزة الدوال أنها تسمح لك بتنفيذ مهام معقدة عشرات المرات بسطر كود واحد فقط، ويمكنها استقبال متغيرات متغيرة في كل مرة.",
+                "realWorld": "عندما تقوم بإضافة زر 'طباعة' في واجهة الدرس التفاعلي. بدلاً من كتابة كود أوامر الطابعة المعقد في كل صفحة في موقعك، تضع الكود في دالة واحدة وتسميها `PrintPage()`. وعندما يضغط المستخدم الزر، يتم استدعاء الدالة لتعمل ببساطة.",
+                "breakdown": [
+                    "def: كلمة مفتاحية (Define) لإخبار النظام بأنك تصنع دالة جديدة.",
+                    "say_hello: اسم الدالة الذي تختاره، ويُفضل أن يكون فعلاً يعبر عن وظيفتها.",
+                    "(name): هو (المعامل Parameter). المتغير الذي ستستقبله الدالة لتعمل عليه.",
+                    "say_hello(\"Ahmed\"): هو الاستدعاء (Calling). يتم استبدال المتغير name بالنص \"Ahmed\" وتنفذ الطباعة."
+                ],
+                "mental": "تخيل الدالة كآلة صانعة القهوة الذكية في المطبخ (مغلفة وجاهزة). الماكينة لا تصنع القهوة من تلقاء نفسها. يجب أن تضغط زر التشغيل (الاستدعاء)، وتضع كبسولة النكهة المطلوبة (المعامل)، لتخرج لك كوباً جاهزاً (النتيجة).",
+                "mistake": "كتابة الدالة وتعريفها بأكملها، ثم نسيان سطر (الاستدعاء) في النهاية. سيعمل البرنامج، ولن تظهر أي أخطاء، ولكن لن يحدث أي شيء على الشاشة! الدوال تتطلب أمراً صريحاً للعمل.",
+                "pro": "في الجافاسكريبت، نستخدم الكلمة المفتاحية `function` بدلاً من `def`، ونستخدم الأقواس المعقوفة `{}` لتحديد الكود التابع بدلاً من المسافات البادئة، ولكن المفهوم والمنطق متطابقان بنسبة 100%.",
+                "challenge": "قم بتعريف دالة تسمى `goodbye` تستقبل اسم الشخص، وتطبع له عبارة 'إلى اللقاء يا [الاسم]'، ثم استدعها باسمك."
+            },
+            {
+                "title": "29. العمليات الحسابية والمعالجة داخل الدوال ⚡",
+                "level": "Intermediate",
+                "code": "def double_power(power):\n    super_power = power * 2\n    print(\"Your Power is:\", super_power)\n\ndouble_power(10)",
+                "concept": "الدوال لا تقتصر على طباعة النصوص البسيطة. قوة الدوال تكمن في قدرتها على استقبال البيانات الأولية (الخام)، معالجتها من خلال عمليات حسابية أو منطقية شديدة التعقيد داخل 'الصندوق المغلق'، ثم طباعة أو إرجاع النتيجة النهائية. المتغيرات التي يتم إنشاؤها داخل الدالة (مثل `super_power`) تعتبر متغيرات محلية (Local Variables)، أي أنها تولد وتموت داخل الدالة ولا يمكن للبرنامج الوصول إليها من الخارج.",
+                "realWorld": "في مواقع تحويل العملات، يوجد صندوق تكتب فيه المبلغ بالدولار. عندما تضغط تحويل، يتم استدعاء دالة تأخذ المبلغ (power)، تضربه في سعر الصرف الحالي (المعالجة الداخلية الحسابية)، وتطبع لك القيمة بالجنيه المصري (النتيجة).",
+                "breakdown": [
+                    "power: المعامل الرقمي الذي أرسلناه بقيمة (10).",
+                    "power * 2: إجراء العملية الرياضية (الضرب في 2) للحصول على 20.",
+                    "super_power = ...: حفظ الناتج داخل متغير محلي خاص بالدالة.",
+                    "print: إظهار النتيجة للمستخدم."
+                ],
+                "mental": "مثل آلة التكبير في مراكز الطباعة الهندسية. تعطيها خريطة بحجم A4 (المدخلات)، تقوم بعمليات عدسات وتكبير بداخلها (المعالجة)، وتخرج لك لوحة ضخمة بحجم A0 (النتيجة).",
+                "mistake": "محاولة طباعة المتغير المحلي `super_power` من خارج الدالة في السطر الأخير. سيصيح بايثون بخطأ (NameError: name is not defined) لأن هذا المتغير مخفي ومحمي داخل عالم الدالة الخاص ولا وجود له في العالم الخارجي.",
+                "pro": "رغم أننا نستخدم `print` هنا للتبسيط، إلا أن الممارسة الاحترافية هي استخدام الكلمة المفتاحية `return super_power`. دالة `return` لا تطبع على الشاشة، بل تسلم النتيجة للبرنامج لكي يقوم بحفظها في قاعدة بيانات أو إرسالها لدالة أخرى.",
+                "challenge": "اصنع دالة تسمى `calc_area` تأخذ رقماً يمثل طول الضلع، وتقوم بضربه في نفسه (تربيع) لحساب مساحة المربع وطباعتها."
+            },
+            {
+                "title": "30. الدوال متعددة المعاملات (Multiple Parameters) 🧩",
+                "level": "Intermediate",
+                "code": "def check_pass(name, degree):\n    if degree >= 50:\n        print(name, \"is Pass\")\n    else:\n        print(name, \"is Fail\")\n\ncheck_pass(\"Ali\", 80)\ncheck_pass(\"Sara\", 40)",
+                "concept": "الدالة يمكنها أن تكون أكثر تعقيداً ومرونة من خلال استقبال أكثر من متغير واحد (معاملات متعددة) تفصل بينها فاصلة. هذا يسمح لك بتمرير حزم بيانات كاملة للدالة لتقوم بتحليلها معاً. التحدي الوحيد هنا هو أن الترتيب مهم جداً (Positional Arguments)؛ فالمتغير الأول الذي ترسله أثناء الاستدعاء سيذهب للخانة الأولى في الدالة، والثاني للثانية، وهكذا.",
+                "realWorld": "عندما يبرمج مطور نظام أمان لتسجيل الدخول (Login System). فهو يقوم بإنشاء دالة `VerifyUser()` لا يمكنها أن تعمل باسم المستخدم فقط؛ بل يجب أن تستقبل معامِلين معاً (اسم المستخدم، وكلمة المرور) لتقارنهما معاً بقاعدة البيانات وتحدد النتيجة.",
+                "breakdown": [
+                    "(name, degree): الإعلان عن الخانات المستقبلة. المتغيران سيتم تعبئتهما عند الاستدعاء.",
+                    "check_pass(\"Ali\", 80): استدعاء الدالة الأولى. سيتم تعيين \"Ali\" في `name`، والرقم 80 في `degree`.",
+                    "if degree >= 50:: تقوم الدالة بفحص الرقم الممرر 80، وهو أكبر من 50، لذا ستطبع عبارة النجاح وتنهي عملها."
+                ],
+                "mental": "مثل طلب توصيل البيتزا عبر التليفون. موظف الاستقبال (الدالة) لا يمكنه إكمال الطلب بمعلومة واحدة. سيطلب منك أن تمرر له (النوع، الحجم، والعنوان) معاً ليتمكن من معالجة طلبك وطباعة الفاتورة.",
+                "mistake": "استدعاء الدالة بتمرير معامل واحد فقط هكذا: `check_pass(\"Ali\")`. سيؤدي هذا لتوقف البرنامج برسالة خطأ (TypeError: missing 1 required positional argument)، لأن الدالة تنتظر المعامل الثاني لتعمل.",
+                "pro": "يمكنك في بايثون تمرير القيم وتحديد أسمائها بوضوح (Keyword Arguments) لتجاهل الترتيب هكذا: `check_pass(degree=80, name=\"Ali\")`. هذه طريقة احترافية لمنع أخطاء الترتيب وجعل الكود مقروءاً جداً.",
+                "challenge": "اصنع دالة تسمى `profile` تستقبل 3 بيانات: الاسم، العمر، واسم المدينة. وتقوم بطباعتهم في جملة تعريفية واحدة منسقة."
+            },
+            {
+                "title": "31. ربط واجهة المستخدم بالدوال (Inputs + Functions) 🔌",
+                "level": "Advanced",
+                "code": "def check_pass(name, degree):\n    print(\"Processing...\\n\", name, \"scored\", degree)\n\ninput_name = input(\"Enter Name: \")\ninput_deg = int(input(\"Enter Degree: \"))\ncheck_pass(input_name, input_deg)",
+                "concept": "هذا الكود يمثل النضج البرمجي الحقيقي، حيث نقوم بفصل الواجهة عن المنطق (Separation of Concerns). بدلاً من تمرير بيانات مكتوبة يدوياً وثابتة للدوال، نحن نطلب من المستخدم إدخال البيانات المباشرة (Inputs) ونقوم بتخزينها في متغيرات خارجية، ثم نمرر هذه المتغيرات فوراً للدالة لتقوم بوظيفتها. هذا يجعل الكود ديناميكياً تماماً وتفاعلياً بنسبة 100%.",
+                "realWorld": "عندما يقوم الطالب بحل سؤال في درس تفاعلي على موقعك. الحقل النصي الذي يكتب فيه إجابته هو الـ (input). وبمجرد ضغطه على زر 'تحقق'، يتم أخذ إجابته وتمريرها كمتغير إلى دالة التصحيح الموجودة في الكواليس لتقيمها وتعيد له النتيجة.",
+                "breakdown": [
+                    "input(...): الشاشة تتوقف وتسأل المستخدم، وتخزن مدخلاته في `input_name` و `input_deg`.",
+                    "check_pass(input_name, input_deg): السطر الذهبي. هنا يتم تمرير محتويات المتغيرات الحية إلى الدالة كمعاملات (Arguments).",
+                    "تقوم الدالة بتسلم هذه المتغيرات، وإعادة تسميتها محلياً بـ `name` و `degree`، وتنفذ أمر الطباعة."
+                ],
+                "mental": "تخيل عامل توصيل الطلبات السريعة (input) الذي يأخذ عنوانك وأموالك من الشارع، ثم يركض ويسلمهم لطاهي المطعم (function) المختبئ في المطبخ لكي يبدأ الطاهي في تجهيز وتغليف الطلب الخاص بك.",
+                "mistake": "وضع دوال طلب الـ `input` بداخل تعريف الدالة (def) نفسها. ورغم أن هذا سيعمل، إلا أنه يعتبر ممارسة سيئة (Bad Practice) لأنه يربط الدالة بواجهة مستخدم نصية ويمنعك من إعادة استخدام نفس الدالة في المستقبل للتعامل مع بيانات قادمة من قاعدة بيانات أو ملفات. يجب أن تكون الدالة مستقلة تنتظر المعاملات فقط.",
+                "pro": "هذه الطريقة هي الأساس لبناء واجهات برمجة التطبيقات (APIs) حيث يتم فصل السيرفر (الذي يحتوي الدوال المنطقية) عن تطبيق الموبايل (الذي يحتوي مدخلات المستخدم).",
+                "challenge": "اكتب دالة تسمى `multiply` تضرب رقمين. ثم اسأل المستخدم ليدخل الرقمين، وقم بتمريرهما للدالة وطباعة الناتج."
+            },
+            {
+                "title": "32. الفرق الجوهري بين List و Dictionary متى ولماذا؟ ⚖️",
+                "level": "Intermediate",
+                "code": "my_list = [\"Pepsi\", \"Chipsy\"]\nmy_dict = {\"Pepsi\": 15, \"Chipsy\": 10}\nprint(my_list[0]) # نستخدم الرقم للوصول\nprint(my_dict[\"Pepsi\"]) # نستخدم الاسم للوصول",
+                "concept": "إذا كانت القائمة (List) هي طابور من البيانات المتتالية المرتبة بالأرقام، فإن القاموس (Dictionary) هو خزانة ملفات ذكية. نلجأ للقوائم عندما نحتاج فقط لتسجيل مجموعة أسماء (أو أرقام) دون تفاصيل مرافقة، ويهمنا ترتيب إدخالها. أما القاموس فنستخدمه عندما تكون كل قطعة بيانات (قيمة) مرتبطة بمعلومة تعريفية خاصة بها (مفتاح Key). القواميس أسرع بمراحل في عمليات البحث لأنها تعتمد على أسماء المفاتيح المباشرة بدلاً من الفحص المتسلسل.",
+                "realWorld": "استخدم (List) لعمل قائمة منسدلة في موقعك تعرض 'أسماء الدول' لكي يختار منها المستخدم. واستخدم (Dictionary) إذا أردت ربط كل 'دولة' بـ 'كود الاتصال الدولي' الخاص بها لتفعيله تلقائياً عند الاختيار (+20 لمصر، +966 للسعودية).",
+                "breakdown": [
+                    "my_list = []: تستخدم أقواساً مربعة وقيم متتالية مفصولة بفاصلة.",
+                    "my_dict = {}: تستخدم أقواساً معقوفة، وكل عنصر يتكون من جزئين (مفتاح : قيمة).",
+                    "my_list[0]: للوصول للقائمة، نحن مضطرون لمعرفة الرقم المرجعي لموقع العنصر.",
+                    "my_dict[\"Pepsi\"]: للوصول للقيمة في القاموس، نحن نناديها باسمها المباشر ولن نحتاج لتذكر الأرقام المرجعية أبداً."
+                ],
+                "mental": "الـ List تشبه قائمة حضور الطلاب المعلقة على الجدار؛ أسماء متتالية فقط مرقمة. الـ Dictionary يشبه دفتر دليل الهاتف؛ أنت تبحث عن اسم صديقك (المفتاح) لتجد رقم هاتفه المكتوب بجواره (القيمة).",
+                "mistake": "محاولة الوصول لعنصر في الـ Dictionary باستخدام الأرقام التسلسلية مثل `my_dict[0]`. هذا سيتسبب بخطأ فوري (KeyError) لأن القواميس ليست مرتبة بالأرقام، ولا تعترف بشيء اسمه Index 0. هي تعترف بأسماء المفاتيح فقط.",
+                "pro": "هيكل الـ Dictionary في بايثون يتطابق حرفياً مع هيكل كائن الجافاسكريبت (JS Object). بمجرد إتقانك لأحدهما، ستتمكن من التعامل مع ملفات نقل البيانات العالمية (JSON) بكل سلاسة في كلا اللغتين.",
+                "challenge": "قم بإنشاء List تحتوي على اسمين من أصدقائك. ثم أنشئ Dictionary لنفس الاسمين واجعل كل اسم مرتبطاً بعمر الصديق."
+            },
+            {
+                "title": "33. بناء القواميس واستخدام المفاتيح (Dictionaries) 📖",
+                "level": "Intermediate",
+                "code": "menu = {\"Chipsy\": 10, \"Pepsi\": 15}\nprint(\"Price of Chipsy:\", menu[\"Chipsy\"])\nmenu[\"Choco\"] = 20\nprint(\"Updated Menu:\", menu)",
+                "concept": "القاموس هو هيكل البيانات الأكثر شيوعاً وقوة. يُكتب بالأقواس المعقوفة `{}`. يتكون القاموس من أزواج تُعرف بـ (Key: Value)، حيث يتم الفصل بين المفتاح وقيمته بنقطتين رأسيتين `:`، ويتم الفصل بين كل زوج وزوج بفاصلة `,`. الميزة الرائعة هي مرونته الشديدة في التعديل؛ يمكنك إضافة أزواج جديدة للقاموس، أو تغيير قيمة موجودة، ببساطة عن طريق مناداة اسم المفتاح وإسناد القيمة الجديدة له بعلامة التساوي `=`, تماماً كالمتغيرات العادية.",
+                "realWorld": "يستخدم في حفظ الإعدادات الشخصية للمستخدم (User Settings) في أي تطبيق. مفتاح يسمى `Dark_Mode` وتكون قيمته `True`، ومفتاح آخر يسمى `Language` وقيمته `Arabic`. عند فتح التطبيق، يقرأ السكريبت هذا القاموس ويطبق الإعدادات فوراً.",
+                "breakdown": [
+                    "menu = {...}: إنشاء القاموس مع عنصرين مبدئيين.",
+                    "menu[\"Chipsy\"]: هذا هو سطر الاستدعاء. نكتب اسم القاموس وأقواساً مربعة بداخلها المفتاح. هذا السطر سيتم استبداله فوراً برقم 10.",
+                    "menu[\"Choco\"] = 20: هذا السطر السحري ينظر في القاموس، فإن لم يجد مفتاحاً اسمه 'Choco'، يقوم بإنشائه وإضافة الرقم 20 كقيمة له. وإذا وجده، سيقوم بمسح قيمته القديمة ويكتب فوقها 20.",
+                    "print: تطبع القاموس بأكمله بشكله الجديد المحدث."
+                ],
+                "mental": "مثل قائمة أسعار المقهى المعلقة على الحائط (المنيو). كل صنف (مفتاح) يقابله سعره المباشر (القيمة). وإذا أراد المدير إضافة صنف جديد (شوكولاتة)، يكتب اسمها وبجوارها السعر ويلصقها على الحائط.",
+                "mistake": "استخدام قيم متغيرة (Variables) أو قوائم (Lists) كمفاتيح (Keys) للقاموس. بايثون صارمة في هذه النقطة: المفاتيح يجب أن تكون نصوصاً ثابته (Strings) أو أرقاماً (Integers) فقط (تسمى Hashable). أما القيم (Values) فيمكن أن تكون أي شيء، حتى قواميس أخرى.",
+                "pro": "لتجنب توقف البرنامج عند طلب مفتاح غير موجود (والذي يسبب KeyError)، يمكنك استخدام دالة آمنة مدمجة هكذا: `menu.get(\"Water\", 0)`. هذه الدالة ستحاول جلب السعر، وإذا لم تجد الماء ستُرجع الرقم 0 دون أن ينهار البرنامج.",
+                "challenge": "اصنع قاموساً لبيانات سيارتك أو هاتف (اللون، الماركة، والسنة)، ثم اطبع قيمة (الماركة) فقط بطريقة الاستدعاء بالمفتاح."
+            },
+            {
+                "title": "34. التكرار وتفكيك القواميس باستخدام (items) 🔑",
+                "level": "Advanced",
+                "code": "menu = {\"Chipsy\": 10, \"Pepsi\": 15}\nfor item, price in menu.items():\n    print(item, \"costs\", price, \"EGP\")",
+                "concept": "عمليات التكرار (for loops) تصبح معقدة قليلاً مع القواميس لأن كل عنصر يحتوي على قطعتين بدلاً من قطعة واحدة (المفتاح والقيمة معاً). لحل هذه المشكلة، نستخدم دالة `items()` المرافقة للقواميس. هذه الدالة المساعدة تقوم بتفكيك الأزواج، وفي كل دورة من حلقة التكرار، ترمي (المفتاح) في المتغير الأول، وترمي (القيمة) في المتغير الثاني، مما يسمح لنا باستخدامهما وطباعتهما بشكل مستقل وأنيق.",
+                "realWorld": "إنشاء فاتورة تفصيلية لعميل. القاموس يحتوي على كل الخدمات التي نفذتها كأسماء، وأسعارها. حلقة التكرار هذه تمر على الخدمات خدمة بخدمة وتطبع الفاتورة بشكل احترافي سطراً بسطر لتقديمها لمديرك أو للعميل المباشر.",
+                "breakdown": [
+                    "menu.items(): تقوم بتجهيز القاموس للتكرار وتحويله إلى صيغة ثنائية الأجزاء.",
+                    "for item, price: هنا المتغيران المؤقتان. المتغير الأول `item` سيتسلم (Chipsy)، والثاني `price` سيتسلم الرقم (10).",
+                    "print: تدمج المتغيرات مع نصوص توضيحية لتبدو كجملة حقيقية: 'Chipsy costs 10 EGP'."
+                ],
+                "mental": "كأنك موظف كاشير يقرأ الفاتورة للعميل بصوت عالٍ: 'المنتج كذا (المفتاح).. سعره كذا (القيمة)'. أنت تمر بعينيك على كل سطر وتفصل بين الكلمة والرقم.",
+                "mistake": "التكرار على القاموس مباشرة بدون دالة التفريغ هكذا `for i in menu`. بايثون، افتراضياً، ستمر على (المفاتيح فقط) ولن تجلب القيم. سيمتلئ المتغير بالأسماء (شيبسي، بيبسي) ولن تتمكن من الوصول للأسعار بسهولة داخل الحلقة. تذكر دائماً كلمة `.items()`.",
+                "pro": "إذا كنت تحتاج القيم فقط بدون الأسماء (لجمع إجمالي الفاتورة مثلاً)، يمكنك استخدام دالة `menu.values()`. وإذا أردت الأسماء فقط، استخدم `menu.keys()`. هذا يعطيك تحكماً هائلاً في البيانات.",
+                "challenge": "أنشئ قاموساً يحتوي على أسماء 3 مواد دراسية كـ Key، ودرجاتك فيها كـ Value. اطبعها باستخدام `items()` جملة بجملة."
+            },
+            {
+                "title": "35. الإضافة الديناميكية والتعبئة الحية للقواميس 📝",
+                "level": "Advanced",
+                "code": "students = {}\nname = input(\"Student Name: \")\ngrade = input(\"Grade: \")\nstudents[name] = grade\nprint(\"Final Dictionary:\", students)",
+                "concept": "كما فعلنا مع القوائم الفارغة، يمكننا البدء بقاموس فارغ تماماً `{}` وتعبئته خطوة بخطوة بالبيانات الحية المأخوذة من المستخدم. الكود يستقبل قيمتين منفصلتين، ثم يدمجهما معاً لإنشاء زوج (Key: Value) جديد داخل القاموس الفارغ. هذه هي الطريقة القياسية لبناء قواعد البيانات وتجميع الاستبيانات من المستخدمين أثناء عمل البرامج والتطبيقات.",
+                "realWorld": "تخيل أنك تنشئ استبياناً تفاعلياً (Form) عبر الإنترنت. تبدأ بقاموس فارغ يمثل إجابات المستخدم. مع كل حقل يملأه المستخدم (الاسم، البريد، البلد)، يأخذ الكود الحقل كـ (Key) ويأخذ ما كتبه المستخدم كـ (Value) ويضيفه للقاموس، ليتم إرساله بالنهاية للسيرفر.",
+                "breakdown": [
+                    "students = {}: إنشاء الوعاء الفارغ في الذاكرة ليكون جاهزاً للربط.",
+                    "input(...): استقبال البيانات كالعادة ووضعها في متغيرات (name و grade).",
+                    "students[name] = grade: السطر الأهم. هنا يتم ربط المتغيرين. البرنامج ينظر للمتغير `name` ويصنع منه مفتاحاً، ويأخذ ما بداخل `grade` ويجعله القيمة المقابلة لهذا المفتاح.",
+                    "print: يعرض الهيكل الذي تم بناؤه حديثاً."
+                ],
+                "mental": "مثل فتح سجل زوار فارغ. يدخل شخص، تسأله 'ما اسمك وما رقم هاتفك؟'. ثم تمسك قلمك وتكتب في السطر الأول اسمه (المفتاح)، وبجواره رقمه (القيمة) لتربطهما معاً للأبد في دفترك.",
+                "mistake": "محاولة الإضافة للقاموس باستخدام دالة `append()`. القواميس لا تمتلك ذيلاً محدد الترتيب، لذا هذه الدالة غير موجودة فيها وستسبب خطأ (AttributeError). الإضافة للقواميس تتم دائماً بعلامة الأقواس المربعة والمساواة `dict[key] = value`.",
+                "pro": "يمكن وضع هذا الكود بالكامل داخل حلقة تكرار `while True` مستمرة. سيطلب من المستخدم أسماء ودرجات باستمرار، وسيضيفها جميعاً للقاموس حتى يكتب المستخدم كلمة التوقف (Done).",
+                "challenge": "ابدأ بقاموس فارغ، ثم استخدم دالتي `input` لطلب (اسم صديقك) و (لونه المفضل) لتقوم بإضافتهما وربطهما في القاموس واطبع النتيجة."
+            },
+            {
+                "title": "36. التنسيق النصي الاحترافي المتقدم (f-strings) ✨",
+                "level": "Intermediate",
+                "code": "item = \"Pepsi\"\nprice = 15\nprint(f\"- {item} costs {price} EGP\")",
+                "concept": "طريقة دمج النصوص بالمتغيرات باستخدام الفاصلة `,` أو الزائد `+` تصبح مزعجة جداً ومربكة عندما يكون النص طويلاً ومليئاً بالمتغيرات. الحل العصري والأسرع في بايثون هو الـ (f-strings) وهي اختصار لـ Formatted Strings. بوضع حرف `f` صريح قبل علامات التنصيص، أنت تخبر بايثون أن تقرأ النص وتترجم أي متغير تجده محاطاً بأقواس معقوفة `{}` بداخل الجملة وتحوله لقيمته الحقيقية. هذا يجعل الكود يبدو كجملة إنجليزية طبيعية شديدة الوضوح.",
+                "realWorld": "إذا كنت تصنع مولد شهادات (Certificate Generator) للطلاب. النص الأساسي ثابت: 'تشهد إدارة المنصة بأن الطالب [...] قد اجتاز دورة [...] بتقدير [...]'. استخدام f-strings يتيح لك حقن المتغيرات مكان الفراغات بأناقة لتوليد آلاف الشهادات المختلفة آلياً.",
+                "breakdown": [
+                    "f\"...\": حرف الـ f يشغل ميزة الحقن المتطور، ويأتي قبل فتحة التنصيص مباشرة بدون مسافات.",
+                    "\"{item}\": الأقواس المعقوفة تعمل كبوابة؛ تجلب ما بداخل المتغير `item` (وهو الكلمة Pepsi) وتضعها حرفياً في هذا المكان من الجملة.",
+                    "\"{price}\": تجلب الرقم 15 وتضعه مكانها.",
+                    "print: تطبع الجملة المدمجة بالكامل بشكل متسق: '- Pepsi costs 15 EGP'."
+                ],
+                "mental": "تخيل رسائل المعايدة المطبوعة الجاهزة (كروت الأفراح) التي تترك فيها فراغاً منقطاً. النص مكتوب بأناقة، وأنت فقط تملأ الفراغات النقطية {} بالقلم بأسماء المدعوين المتغيرة لتكتمل الجملة.",
+                "mistake": "الخطأ الأكثر شيوعاً هو نسيان كتابة حرف `f` في بداية السطر. إذا نسيته، ستعتقد بايثون أنه نص عادي، وستقوم بطباعة الكلمات كما هي بالأقواس هكذا: `- {item} costs {price} EGP` وهو ما سيجعل البرنامج يبدو مكسوراً للمستخدم.",
+                "pro": "هذه الميزة الحديثة (صدرت في بايثون 3.6) هي البديل الأنظف لـ Template Literals في الجافاسكريبت (التي تستخدم رمز الباك تيك ``). كما تسمح f-strings بعمليات رياضية سريعة بداخل الأقواس هكذا: `{price * 2}`.",
+                "challenge": "استخدم f-string لطباعة جملة ترحيبية تحتوي على اسمك وعمرك، واجعلها تبدو كجملة تعارف طبيعية."
+            },
+            {
+                "title": "37. تهيئة النظام للتعامل مع الملفات (with open) 📁",
+                "level": "Advanced",
+                "code": "with open(\"test.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Hello World\")\nprint(\"Done\")",
+                "concept": "لا يمكننا الاعتماد على الذاكرة العشوائية (RAM) للأبد لأن البيانات ستطير عند إغلاق البرنامج. لكي نحفظ البيانات للغد، يجب كتابتها على (القرص الصلب) في ملفات حقيقية. الطريقة القياسية والآمنة لفتح وتكوين الملفات في بايثون هي عبارة `with open`. هذه العبارة تقوم بفتح مسار الملف (قناة الاتصال)، وتجهزه للعمل، والأهم من ذلك أنها تتكفل بـ (إغلاق الملف) تلقائياً وبأمان تام بمجرد انتهاء المهام، لمنع تسرب البيانات أو إتلاف الملفات.",
+                "realWorld": "عندما تنشئ وتبرمج درساً تفاعلياً كبيراً في بايثون وتريد تحويل هذا المجهود إلى ملف (HTML/JS) فعلي لرفعه على السيرفر ليراه الطلاب عبر المتصفح. أنت تستخدم هذا الكود لتوليد الملفات برمجياً وإرسال كود الـ HTML بداخلها.",
+                "breakdown": [
+                    "with open(...): الكلمة المفتاحية الآمنة لفتح مسار اتصال (Stream) مع نظام تشغيل الكمبيوتر.",
+                    "\"test.txt\": اسم الملف الذي ترغب بصناعته مع امتداده. (الامتداد .txt يعني ملف نصي).",
+                    "\"w\": هو وضع التشغيل (Write Mode).",
+                    "encoding=\"utf-8\": إعدادات الترميز العالمي لضمان عدم تشوه الحروف والرموز، وهو إلزامي لدعم اللغة العربية.",
+                    "as file: تعيين اسم مختصر للمسار ليتم استخدامه في السطور التابعة كمتغير (Object)."
+                ],
+                "mental": "تخيل أنك تستعير كتاباً نادراً من المكتبة. المكتبي يفتح لك الغرفة (open)، وعندما تنتهي من القراءة والمغادرة، النظام ذكي بما يكفي ليأخذ الكتاب من يدك ويعيده لرفّه ويقفل الغرفة تلقائياً (with) لتحافظ عليه من التلف.",
+                "mistake": "نسيان تحديد ترميز `encoding=\"utf-8\"` عند محاولة كتابة اللغة العربية سيؤدي إما لرسالة خطأ (UnicodeEncodeError) وإيقاف البرنامج، أو لظهور حروف صينية ومربعات مشوهة في الملف النهائي.",
+                "pro": "الطريقة القديمة كانت استخدام `f = open()` ثم `f.close()` في نهاية الكود. لكن المبرمجين كانوا ينسون وضع الإغلاق مما يسبب 'Memory Leaks' وتلفاً للملفات. عبارة `with` هي الممارسة القياسية المفضلة (Best Practice).",
+                "challenge": "اكتب كوداً ينشئ ملفاً جديداً باسم `my_name.txt` ويكتب فيه اسمك الأول باللغة الإنجليزية."
+            },
+            {
+                "title": "38. الكتابة المباشرة في الملفات (Write Mode 'w') ✍️",
+                "level": "Advanced",
+                "code": "with open(\"test.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"أهلاً بكم في كورس بايثون\")\nprint(\"Saved. Check your folder!\")",
+                "concept": "الوضع `\"w\"` يعني (Write). هذا الوضع له طبيعة مدمرة وخلاقة في نفس الوقت. إذا كان الملف `test.txt` غير موجود في المجلد، سيقوم النظام بتخليقه من العدم كملف جديد. وإذا كان الملف موجوداً بالفعل ويحتوي على بيانات سابقة، فإن الوضع `\"w\"` سيقوم بمسح كل البيانات القديمة بالكامل دون استئذان، ويكتب النص الجديد فوقها (Overwrite). ثم نستخدم الدالة `write()` لإرسال السلاسل النصية لتدوينها داخل الملف المستهدف.",
+                "realWorld": "عندما تقوم بتوليد (تقرير أداء يومي) من منصة الفريلانس التي تعمل عليها. السكريبت يقوم بمسح تقرير الأمس القديم من مساحة التخزين، ويقوم بكتابة تقرير اليوم الجديد بالكامل باستخدام الوضع 'w'.",
+                "breakdown": [
+                    "\"w\": الصلاحيات الممنوحة للبرنامج ليعمل بخاصية الكتابة المطلقة.",
+                    "file.write(...): دالة الإرسال. ترسل النص الموجود بين الأقواس ليتم نقشه في الملف المفتوح.",
+                    "print(\"Saved\"): رسالة للمبرمج ليطمئن أن الكود انتهى دون أخطاء. ستجد الملف قد ظهر بجوار سكريبت البايثون في مجلد عملك."
+                ],
+                "mental": "مثل السبورة البيضاء في الفصل؛ لكي تكتب درس اليوم الجديد والضخم، يجب عليك مسح سبورة الأمس بالكامل أولاً لتوفير مساحة. الوضع 'w' هو الممحاة والقلم معاً.",
+                "mistake": "استخدام الوضع `\"w\"` على ملف يحتوي على قاعدة بيانات عملاء قديمة وتريد فقط تحديثها! هذا كارثي وسيحذف كل عملك. إذا كنت تريد 'الإضافة' للنص دون مسح القديم، استخدم وضع الإلحاق (Append Mode) ورمزه `\"a\"`.",
+                "pro": "دالة `write()` لا تقوم بعمل سطر جديد (Enter) من تلقاء نفسها كما تفعل دالة `print`. إذا استدعيت الكود مرتين، ستجد النصوص متلاصقة. لتفادي ذلك، يجب إضافة رمز `\\n` السري لعمل قفزة للسطر التالي.",
+                "challenge": "استخدم الوضع `\"a\"` (بدلاً من w) لإضافة جملة 'درس جديد' لملف موجود مسبقاً وتأكد أنه تمت إضافتها دون مسح المحتوى القديم."
+            },
+            {
+                "title": "39. تصدير وتوثيق القواميس في ملفات نصية (Serialization) 💾",
+                "level": "Advanced",
+                "code": "students_dict = {\"Ali\": 90, \"Sara\": 85}\nwith open(\"grades.txt\", \"w\") as file:\n    for name, grade in students_dict.items():\n        file.write(f\"{name}:{grade}\\n\")\nprint(\"Database Exported Successfully\")",
+                "concept": "هذا الكود هو لوحة فنية برمجية تدمج تقريباً كل ما تعلمناه. هدفنا هنا هو أخذ قاعدة بيانات مصغرة (القاموس) تعيش في الذاكرة العشوائية وتطير بإغلاق البرنامج، وتحويلها لبيانات متسلسلة (نصوص محفورة) في ملف دائم على القرص الصلب. نستخدم `items()` لتفكيك القاموس، و `for` للمرور عليها، و `f-strings` لتنسيق الشكل الخارجي (كتابة الاسم ثم نقطتين ثم الدرجة)، والأهم هو وضع الرمز `\\n` لضمان أن كل سجل طالب سيُكتب في سطر منفصل ومنظم في الملف.",
+                "realWorld": "هذه التقنية هي المفهوم البسيط وراء بناء ملفات (CSV أو JSON). عندما يملأ الزوار الاستبيان الخاص بك في الموقع (Forms)، يتم تجميع البيانات كقواميس في الذاكرة، ثم يقوم هذا السكريبت بكتابتها وتصديرها كملف تقرير يمكنك فتحه ببرنامج الإكسيل في نهاية اليوم.",
+                "breakdown": [
+                    "for name, grade: تفكيك السجل لأجزائه (علي و 90).",
+                    "f\"{name}:{grade}\\n\": تنسيق النص ليكون Ali:90، ورمز الهروب `\\n` يخبر الملف بأن يضغط Enter للسطر الذي يليه استعداداً للطالب القادم.",
+                    "file.write: دفع السطر المنسق للملف فعلياً ليلتصق به.",
+                    "print: تأكيد التصدير النهائي."
+                ],
+                "mental": "تخيل أنك تحمل سلة بها فواكه وأسعارها. تقف أمام دفتر كبير، تخرج الفاكهة، تنظر لسعرها، وتكتب السطر المنسق بيدك في الدفتر، ثم تنزل للسطر السفلي في الورقة، وتكرر العملية حتى تفرغ السلة.",
+                "mistake": "نسيان رمز الهروب السري `\\n` بنهاية الجملة. دالة write لا تعرف متى يجب النزول لسطر جديد. بدون هذا الرمز، سيُطبع كل شيء ملتصقاً ببعضه في سطر واحد طويل جداً وغير مقروء هكذا: (Ali:90Sara:85).",
+                "pro": "عندما تتعلم بايثون المتقدمة، ستستغني عن هذه الطريقة اليدوية وتستخدم مكتبة (JSON) المدمجة ودالة `json.dump()` التي تحول القواميس لملفات JSON حقيقية بضغطة زر واحدة لتستخدمها في تطبيقات الويب ومحركات الجافاسكريبت.",
+                "challenge": "قم بعمل قاموس بسيط يحتوي على 3 منتجات وأسعارها من السوبر ماركت، واكتب كوداً ليقوم بتصديرها لملف اسمه `receipt.txt`."
+            },
+            {
+                "title": "40. القراءة والاستيراد من الملفات (Read Mode 'r') 📖",
+                "level": "Advanced",
+                "code": "with open(\"test.txt\", \"r\", encoding=\"utf-8\") as file:\n    content = file.read()\nprint(\"File Content:\\n\")\nprint(content)",
+                "concept": "البرمجة ليست فقط كتابة وتصديراً، بل أيضاً قراءة وتحليلاً (Data Analysis). الوضع الافتراضي لفتح الملفات هو الوضع `\"r\"` (Read Mode). هذا الوضع آمن جداً ومقفل (لا يسمح لك بتعديل الملف)، بل يسمح لك فقط بالنظر داخله. نستخدم الدالة الجبارة `read()` لتقوم بسحب كل المحتوى النصي الموجود داخل الملف دفعة واحدة، وتخزينه في متغير كنص عملاق. بمجرد أن تصبح البيانات داخل المتغير في الذاكرة، يمكننا طباعتها، تحليلها، أو تعديلها برمجياً.",
+                "realWorld": "عندما يكون لديك سكريبت يوتيوب ضخم مكتوب في ملف منفصل (لمنع الفوضى في كود بايثون)، يمكنك استخدام هذا الكود لقراءة السكريبت وإدخاله للبرنامج لعرضه في شاشة الملقن (Teleprompter) أو إرساله لخدمات الذكاء الاصطناعي لتحليله وتلخيصه.",
+                "breakdown": [
+                    "\"r\": التصريح الأمني لفتح الملف للقراءة فقط.",
+                    "file.read(): دالة مسح تقرأ الملف من أول حرف لآخر حرف وتشفطه ككتلة نصية واحدة ضخمة.",
+                    "content = ...: النص المسحوب يُخزن في الذاكرة تحت هذا المسمى.",
+                    "print(content): طباعة النص وعرضه للمستخدم في نافذة الأوامر."
+                ],
+                "mental": "تخيل أنك تمسك كتاباً. أنت لا تكتب فيه ولا تمسح كلماته (الوضع r). أنت تقرأ صفحة كاملة وتحتفظ بها في ذاكرتك (دالة read)، ثم تقوم بسرد ما قرأته بصوت عالٍ لأصدقائك (الطباعة).",
+                "mistake": "محاولة قراءة ملف باسم خاطئ أو غير موجود في المجلد سيؤدي فوراً لانهيار البرنامج بخطأ (FileNotFoundError). لذلك في المشاريع الضخمة نضع كود القراءة داخل هيكل (try-except) للتحقق من وجود الملف أولاً وتجنب التوقف المفاجئ.",
+                "pro": "إذا كان الملف ضخماً جداً (مثلاً ملف Log بحجم 1 جيجابايت)، فإن استخدام `read()` سيشفط الذاكرة بأكملها وقد يتجمد الجهاز. الممارسة الاحترافية للملفات العملاقة هي المرور على الملف سطراً بسطر باستخدام `for line in file:` مما يستهلك طاقة لا تذكر.",
+                "challenge": "اصنع ملفاً يدوياً باستخدام الـ Notepad واكتب فيه بعض الحكم. ثم اكتب سكريبت بايثون ليقرأ هذا الملف ويطبع محتوياته."
+            }
+        ];
+
+        // --- ثانياً: مصفوفة الأسئلة التفاعلية كاملة (50 سؤالاً فريداً ومطوراً) ---
+        const quizData = [
+            {
+                "q": "ما هي الأقواس المستخدمة لإنشاء القوائم (Lists) في بايثون؟",
+                "opts": ["()", "[]", "{}", "<>"],
+                "ans": 1,
+                "hint": "تذكر شكل الأقواس المربعة."
+            },
+            {
+                "q": "أي دالة تستخدم لإضافة عنصر جديد دائماً لنهاية القائمة؟",
+                "opts": ["insert()", "add()", "push()", "append()"],
+                "ans": 3,
+                "hint": "تعمل هذه الدالة على إلحاق العنصر بالذيل."
+            },
+            {
+                "q": "ماذا سيكون ناتج الكود: `toys = ['car']; toys.insert(0, 'train'); print(toys)`؟",
+                "opts": ["['car', 'train']", "['train', 'car']", "['train']", "Error"],
+                "ans": 1,
+                "hint": "رقم 0 يمثل بداية القائمة."
+            },
+            {
+                "q": "هل دالة remove() تحذف العنصر باستخدام الرقم المرجعي أم بالاسم؟",
+                "opts": ["بالرقم", "بالاسم", "بشكل عشوائي", "تحذف كل العناصر"],
+                "ans": 1,
+                "hint": "نمرر لها القيمة النصية مباشرة."
+            },
+            {
+                "q": "في الكود `last = toys.pop()`، ما الذي سيخزن في المتغير last؟",
+                "opts": ["طول القائمة", "أول عنصر", "آخر عنصر مسحوب", "القائمة كاملة"],
+                "ans": 2,
+                "hint": "الدالة تسحب العنصر من النهاية وترجعه."
+            },
+            {
+                "q": "ما هي دالة الترتيب الأبجدي للقوائم؟",
+                "opts": ["order()", "arrange()", "sort()", "align()"],
+                "ans": 2,
+                "hint": "تبدأ بحرف الـ s."
+            },
+            {
+                "q": "في نمط الجمع التراكمي (Accumulator)، ما القيمة الابتدائية للمتغير قبل حلقة التكرار للجمع؟",
+                "opts": ["1", "0", "None", "-1"],
+                "ans": 1,
+                "hint": "محايد جمعي لا يؤثر على النتيجة المبدئية."
+            },
+            {
+                "q": "ماذا تُرجع الدالة `len([10, 20, 30])`؟",
+                "opts": ["10", "30", "3", "60"],
+                "ans": 2,
+                "hint": "تحسب عدد العناصر فقط."
+            },
+            {
+                "q": "كيف يتم حساب المتوسط الحسابي برمجياً؟",
+                "opts": ["الجمع / الطرح", "المجموع / العدد", "العدد * المجموع", "أكبر رقم / العدد"],
+                "ans": 1,
+                "hint": "نفس القاعدة الرياضية المعروفة."
+            },
+            {
+                "q": "كيف يتم تهيئة قائمة فارغة؟",
+                "opts": ["list = 0", "list = None", "list = []", "list = {}"],
+                "ans": 2,
+                "hint": "استخدم أقواس القوائم القياسية."
+            },
+            {
+                "q": "ماذا سيكون ناتج `for i in range(3): print(i)`؟",
+                "opts": ["1 2 3", "0 1 2", "0 1 2 3", "3 3 3"],
+                "ans": 1,
+                "hint": "تذكر أن العد يبدأ من صفر ويتوقف قبل الرقم."
+            },
+            {
+                "q": "لماذا نستخدم `int()` مع `input()` في الكود: `int(input('Age: '))`؟",
+                "opts": ["لحذف المسافات", "لتحويل النص المكتوب لرقم صحيح", "لتكبير الحروف", "لا فائدة منها"],
+                "ans": 1,
+                "hint": "input تستقبل نصوصاً بطبيعتها."
+            },
+            {
+                "q": "ما نتيجة `max([10, 50, 20])`؟",
+                "opts": ["10", "30", "50", "80"],
+                "ans": 2,
+                "hint": "ابحث عن القيمة العظمى."
+            },
+            {
+                "q": "ما نتيجة `min(['z', 'a', 'b'])`؟",
+                "opts": ["'z'", "'a'", "'b'", "Error"],
+                "ans": 1,
+                "hint": "في النصوص، تعيد أول حرف أبجدياً."
+            },
+            {
+                "q": "عند إضافة قائمة داخل قائمة (2D List)، كيف تبدو بنية الكود؟",
+                "opts": ["append([x, y])", "append(x, y)", "append({x, y})", "append(x; y)"],
+                "ans": 0,
+                "hint": "نحتاج لتغليف العناصر بأقواس القائمة قبل إلحاقها."
+            },
+            {
+                "q": "في القائمة `s = [['Ali', 90]]`، كيف نصل للرقم 90؟",
+                "opts": ["s[0]", "s[0][1]", "s[1]", "s['Ali']"],
+                "ans": 1,
+                "hint": "ادخل للقائمة الأولى، ثم للعنصر الثاني فيها."
+            },
+            {
+                "q": "إذا كان الشرط `if student[1] >= 50:` ودرجة الطالب 40، ماذا سيحدث؟",
+                "opts": ["يطبع Pass", "يتوقف البرنامج", "يذهب لجملة else", "يحذف الطالب"],
+                "ans": 2,
+                "hint": "الشرط خاطئ."
+            },
+            {
+                "q": "ما الغرض من `while True:`؟",
+                "opts": ["التكرار مرة واحدة", "حلقة تكرار لانهائية", "التحقق من صحة الكود", "تصفير المتغيرات"],
+                "ans": 1,
+                "hint": "الشرط محقق دائماً."
+            },
+            {
+                "q": "أي أمر نستخدمه للخروج بالقوة من حلقة `while`؟",
+                "opts": ["stop", "exit", "return", "break"],
+                "ans": 3,
+                "hint": "يعني (كسر)."
+            },
+            {
+                "q": "إذا كان الإدخال في واجهة المستخدم (Menu) هو 2، هل `choice == 2` أم `choice == \"2\"` هو الصحيح في بايثون؟",
+                "opts": ["choice == 2", "كلاهما صحيح", "choice == \"2\"", "كلاهما خطأ"],
+                "ans": 2,
+                "hint": "دالة input تعيد نصاً."
+            },
+            {
+                "q": "بأي كلمة مفتاحية نبدأ تعريف الدالة (Function) في بايثون؟",
+                "opts": ["function", "def", "fun", "create"],
+                "ans": 1,
+                "hint": "اختصار لـ define."
+            },
+            {
+                "q": "في الدالة `def say_hello(name):`، ماذا يسمى المتغير `name`؟",
+                "opts": ["Loop", "Parameter (معامل)", "String", "List"],
+                "ans": 1,
+                "hint": "يمثل مدخلاً للدالة."
+            },
+            {
+                "q": "إذا أنشأنا دالة ولم نقم باستدعائها في نهاية الكود، ماذا سيحدث عند التشغيل؟",
+                "opts": ["تعمل تلقائياً", "يحدث خطأ", "لا تنفذ الدالة أي شيء", "تطبع رسالة تحذير"],
+                "ans": 2,
+                "hint": "الدوال تنتظر الأوامر."
+            },
+            {
+                "q": "هل يمكن للدالة أن تستقبل مدخلين مختلفين `(name, age)`؟",
+                "opts": ["نعم، مفصولين بفاصلة", "لا، واحد فقط", "نعم، مفصولين بنقطة", "فقط إذا كانا أرقاماً"],
+                "ans": 0,
+                "hint": "انظر لأمثلة دالة `check_pass`."
+            },
+            {
+                "q": "ما الفرق الرئيسي بين List و Dictionary؟",
+                "opts": ["لا يوجد فرق", "List للارقام والـ Dict للنصوص", "List مرتبة بالرقم والـ Dict بالمفاتيح", "Dict أسرع دائماً"],
+                "ans": 2,
+                "hint": "القاموس يعتمد على مفتاح وقيمة."
+            },
+            {
+                "q": "ما هي الأقواس المستخدمة لإنشاء القواميس (Dictionaries)؟",
+                "opts": ["[]", "()", "{}", "//"],
+                "ans": 2,
+                "hint": "أقواس معقوفة."
+            },
+            {
+                "q": "في القاموس `menu = {'Pepsi': 15}`، كيف نستخرج السعر؟",
+                "opts": ["menu[0]", "menu.Pepsi", "menu['Pepsi']", "menu(15)"],
+                "ans": 2,
+                "hint": "استخدم اسم المفتاح بين أقواس مربعة."
+            },
+            {
+                "q": "كيف نضيف عنصراً جديداً لقاموس؟",
+                "opts": ["dict.append('A':1)", "dict.add('A',1)", "dict['A'] = 1", "insert.dict('A',1)"],
+                "ans": 2,
+                "hint": "نحدد المفتاح الجديد ونساويه بالقيمة."
+            },
+            {
+                "q": "أي دالة تستخدم للتكرار على مفاتيح وقيم القاموس معاً في الـ loop؟",
+                "opts": [".keys()", ".values()", ".all()", ".items()"],
+                "ans": 3,
+                "hint": "تستخرج العناصر أزواجاً."
+            },
+            {
+                "q": "ما الفائدة من وضع حرف `f` قبل النص في المطبوعات (f-strings)؟",
+                "opts": ["تغيير لون النص", "حقن المتغيرات بين أقواس {}", "للكتابة بالفرنسية", "منع الأخطاء"],
+                "ans": 1,
+                "hint": "تسهل دمج المتغيرات."
+            },
+            {
+                "q": "في الأمر `open('test.txt', 'w')`، ماذا يعني الحرف 'w'؟",
+                "opts": ["Window", "Web", "Write", "Wait"],
+                "ans": 2,
+                "hint": "للكتابة في الملف."
+            },
+            {
+                "q": "ماذا سيحدث إذا استخدمنا وضع 'w' لملف موجود بالفعل وبه معلومات؟",
+                "opts": ["يضيف لها", "يمسحها ويكتب الجديد", "يعطي خطأ", "يتوقف البرنامج"],
+                "ans": 1,
+                "hint": "الوضع 'w' مدمر للبيانات القديمة."
+            },
+            {
+                "q": "لماذا نستخدم الكلمة المفتاحية `with` قبل فتح الملفات؟",
+                "opts": ["لتسريع הקود", "لإغلاق الملف تلقائياً وبأمان", "لتشفير الملف", "لكتابة أكواد أقصر"],
+                "ans": 1,
+                "hint": "تحمي الكود من نسيان أمر close."
+            },
+            {
+                "q": "ما معنى الترميز `encoding='utf-8'` عند فتح الملفات؟",
+                "opts": ["تشفير الملف برقم 8", "تلوين النص", "دعم اللغات كالعربية بوضوح", "تقليل مساحة الملف"],
+                "ans": 2,
+                "hint": "بدونه قد تظهر رموز غير مفهومة."
+            },
+            {
+                "q": "كيف نضيف سطراً جديداً (سطر تالي) عند الكتابة في ملف نصي برمجياً؟",
+                "opts": ["/n", "\\t", "\\n", "+n"],
+                "ans": 2,
+                "hint": "حرف الهروب متبوع بـ n للـ new line."
+            },
+            {
+                "q": "في الأمر `open('test.txt', 'r')`، ماذا يعني الحرف 'r'؟",
+                "opts": ["Read", "Remove", "Rewrite", "Run"],
+                "ans": 0,
+                "hint": "لقراءة المحتوى."
+            },
+            {
+                "q": "ما هي الدالة التي تقوم بجلب كل المحتوى دفعة واحدة من الملف المفتوح؟",
+                "opts": ["get()", "pull()", "read()", "fetch()"],
+                "ans": 2,
+                "hint": "نفس الكلمة الإنجليزية للقراءة."
+            },
+            {
+                "q": "هل يمكن استخدام `file.write()` إذا كان الملف مفتوحاً في الوضع 'r'؟",
+                "opts": ["نعم", "لا، سيعطي خطأ", "نعم إذا كان فارغاً", "فقط في بايثون 3"],
+                "ans": 1,
+                "hint": "الوضع 'r' للقراءة فقط."
+            },
+            {
+                "q": "كيف يمكننا عرض محتوى الملف بعد قرائته بواسطة `content = file.read()`؟",
+                "opts": ["view(content)", "echo content", "print(content)", "display(content)"],
+                "ans": 2,
+                "hint": "أداة الطباعة القياسية في بايثون."
+            },
+            {
+                "q": "إذا أردت تخزين درجات طلاب بحيث يكون الاسم مرتبطاً بالدرجة لاستخراجها بسرعة، ماذا أستخدم؟",
+                "opts": ["List", "while loop", "Dictionary", "range"],
+                "ans": 2,
+                "hint": "الربط عبر المفتاح والقيمة."
+            },
+            {
+                "q": "ماذا يفعل الكود التراكمي `total += grade`؟",
+                "opts": ["يضيف الدرجة للمجموع السابق", "يبدل المجموع بالدرجة", "يجمع الدرجة مع نفسها", "يحذف الدرجة"],
+                "ans": 0,
+                "hint": "الزائد قبل اليساوي تعني التحديث بالإضافة."
+            },
+            {
+                "q": "ما الخطأ في الكود `if student == 50 print('Pass')`؟",
+                "opts": ["استخدام ==", "لا يوجد خطأ", "نسيان النقطتين (:) بعد 50", "كلمة Pass كنص"],
+                "ans": 2,
+                "hint": "الشروط تحتاج لإنهاء السطر بعلامة معينة."
+            },
+            {
+                "q": "لماذا نستدعي الدوال عدة مرات بدلاً من تكرار كتابة الأكواد بداخلها؟",
+                "opts": ["لأن بايثون تجبرنا", "لإعادة استخدام المنطق وتقليل الأخطاء (Clean Code)", "لإبطاء البرنامج", "لا يوجد سبب"],
+                "ans": 1,
+                "hint": "البرمجة الجيدة تعتمد على مبدأ DRY."
+            },
+            {
+                "q": "في واجهة المستخدم `while True`، ماذا يحدث إذا لم نضع أمر `break` نهائياً؟",
+                "opts": ["تتوقف بعد 100 دورة", "تطلب الـ input مرة واحدة", "حلقة لا نهائية توقف البرنامج", "تعمل بشكل أسرع"],
+                "ans": 2,
+                "hint": "سيظل البرنامج يدور في نفس النقطة للأبد."
+            },
+            {
+                "q": "هل يمكن إدخال قائمة فرعية (Sub-list) في قائمة أصلية عبر input و loop؟",
+                "opts": ["نعم، باستخدام append لمتغير يحتويها", "لا، مستحيل", "فقط في Dictionary", "فقط يدوياً"],
+                "ans": 0,
+                "hint": "انظر لأمثلة الـ 2D Lists."
+            },
+            {
+                "q": "أين يجب أن نعرّف المتغير `total = 0` لحساب المجموع في حلقة التكرار؟",
+                "opts": ["داخل الحلقة", "قبل الحلقة (خارجها)", "في نهاية البرنامج", "لا يجب تعريفه"],
+                "ans": 1,
+                "hint": "لو عُرف بالداخل سيتم تصفيره كل دورة."
+            },
+            {
+                "q": "كيف يمكننا الترحيب بالطالب أحمد باستخدام f-string والدالة المتغيرة name='Ahmed'؟",
+                "opts": ["print('Welcome', name)", "print('Welcome {name}')", "print(f'Welcome {name}')", "print('Welcome' + name)"],
+                "ans": 2,
+                "hint": "تأكد من وجود حرف الـ f."
+            },
+            {
+                "q": "ماذا تعيد دالة `len([ [1,2], [3,4], [5,6] ])` (قائمة بداخلها 3 قوائم)؟",
+                "opts": ["6", "3", "2", "0"],
+                "ans": 1,
+                "hint": "تقوم بعد العناصر الأساسية بغض النظر عما بداخلها."
+            },
+            {
+                "q": "هل يمكن إنشاء دالة تحتوي بداخلها على `while loop` وقوائم؟",
+                "opts": ["لا", "نعم، الدوال يمكنها احتواء أي تركيب برمجي", "فقط الـ while", "فقط القوائم"],
+                "ans": 1,
+                "hint": "الدالة هي حاوية لكتلة كاملة من الأوامر."
+            },
+            {
+                "q": "ما هو الامتداد القياسي للملفات النصية المستخدم في الكود `open('test...', 'w')`؟",
+                "opts": [".exe", ".txt", ".mp4", ".py"],
+                "ans": 1,
+                "hint": "اختصار لـ Text."
+            }
+        ];
+
+        // --- ثالثاً: هيكل الصفحة وتشغيل الواجهة البرمجية بالكامل ---
+        let currentLessonIndex = 0;
+        let currentQuizIndex = 0;
+        let studentAnswers = new Array(quizData.length).fill(null);
+        let studentName = "";
+        let quizTimer = null;
+        let timeLeft = 3600; // 60 دقيقة كاملة بالاختبار
+
+        // دالة معدلة وذكية لفصل اللغات، تعتمد بايثون كوضع افتراضي قوي للبيانات الحالية
+        const splitCode = (fullCode) => {
+            let jsCode = "";
+            let pyCode = "";
+            let trimmed = fullCode.trim();
+
+            // إذا كان الكود يحتوي على علامة التقسيم الخاصة (في حال أضفت دروس JS مستقبلاً)
+            if (trimmed.includes("// JS") && trimmed.includes("# PY")) {
+                let parts = trimmed.split("# PY");
+                jsCode = parts[0].replace("// JS", "").trim();
+                pyCode = parts[1].trim();
+            }
+            // إذا كان الكود يحتوي صراحة على console.log وليس فيه أوامر بايثون
+            else if (trimmed.includes("console.log") && !trimmed.includes("print(")) {
+                jsCode = trimmed;
+            }
+            // في كل الحالات الأخرى (وهي حالة دروس الشرح الـ 40 الحالية)، نعتبر الكود هو بايثون الخالص
+            else {
+                pyCode = trimmed;
+            }
+
+            return { jsCode, pyCode };
+        };
+
+        // دالة للتبديل بين التبويبات
+        window.switchCodeTab = function (index, lang) {
+            const jsTabBtn = document.getElementById(`tab-btn-js-${index}`);
+            const pyTabBtn = document.getElementById(`tab-btn-py-${index}`);
+            const jsContainer = document.getElementById(`js-editor-container-${index}`);
+            const pyContainer = document.getElementById(`py-editor-container-${index}`);
+            const outputDiv = document.getElementById(`console-output-${index}`);
+
+            // تنظيف المخرجات عند التبديل
+            if (outputDiv) {
+                outputDiv.innerHTML = "اضغط على تشغيل لرؤية المخرجات الحية...";
+                outputDiv.style.color = "#58a6ff";
+            }
+
+            if (lang === 'js') {
+                if (jsTabBtn) jsTabBtn.classList.add('active');
+                if (pyTabBtn) pyTabBtn.classList.remove('active');
+                if (jsContainer) jsContainer.style.display = 'block';
+                if (pyContainer) pyContainer.style.display = 'none';
+            } else {
+                if (jsTabBtn) jsTabBtn.classList.remove('active');
+                if (pyTabBtn) pyTabBtn.classList.add('active');
+                if (jsContainer) jsContainer.style.display = 'none';
+                if (pyContainer) pyContainer.style.display = 'block';
+            }
+        };
+
+        function loadLesson(index) {
+            const lesson = lessonsData[index];
+            document.getElementById('lesson-progress').innerText = `الدرس ${index + 1} من ${lessonsData.length}`;
+
+            // فصل الكود المدمج
+            let { jsCode, pyCode } = splitCode(lesson.code);
+
+            // بناء واجهة التبويبات والمحررات ديناميكياً
+            let tabsHtml = `<div class="code-tabs">`;
+            if (jsCode) tabsHtml += `<button id="tab-btn-js-${index}" class="tab-btn active" onclick="switchCodeTab(${index}, 'js')">JavaScript</button>`;
+            if (pyCode) tabsHtml += `<button id="tab-btn-py-${index}" class="tab-btn ${!jsCode ? 'active' : ''}" onclick="switchCodeTab(${index}, 'py')">Python</button>`;
+            tabsHtml += `</div>`;
+
+            let editorsHtml = ``;
+            if (jsCode) {
+                editorsHtml += `
+                <div id="js-editor-container-${index}" style="display: ${jsCode ? 'block' : 'none'}; padding: 15px;">
+                    <div class="editor-header" style="border-radius: 6px 6px 0 0;">
+                        <span>💻 كود JavaScript</span>
+                        <button class="btn btn-check" style="padding:4px 10px; font-size:0.8rem; margin:0;" onclick="runJSCode(${index})">تشغيل JS ⚡</button>
+                    </div>
+                    <textarea id="js-code-${index}" class="code-editor" style="background-color: var(--bg-color); border: 1px solid var(--border-color); border-top: none; border-radius: 0 0 6px 6px;">${jsCode}</textarea>
+                </div>`;
+            }
+            if (pyCode) {
+                editorsHtml += `
+                <div id="py-editor-container-${index}" style="display: ${!jsCode ? 'block' : 'none'}; padding: 15px;">
+                    <div class="editor-header" style="border-radius: 6px 6px 0 0;">
+                        <span>🐍 كود Python</span>
+                        <button class="btn btn-check" style="padding:4px 10px; font-size:0.8rem; margin:0;" onclick="runPyCode(${index})">تشغيل Python ⚡</button>
+                    </div>
+                    <textarea id="py-code-${index}" class="code-editor" style="background-color: var(--bg-color); border: 1px solid var(--border-color); border-top: none; border-radius: 0 0 6px 6px;">${pyCode}</textarea>
+                </div>`;
+            }
+
+            let html = `
+                <h3>${lesson.title}</h3>
+                <span class="badge" style="background-color: #2ea44f; color: #fff;">المستوى: ${lesson.level}</span>
+                
+                <p style="margin-top:15px;"><b>💡 المفهوم البرمجي الأساسي:</b> ${lesson.concept}</p>
+                <div class="info-block"><b>🌍 مثال من الحياة الواقعية:</b> ${lesson.realWorld}</div>
+                
+                <div class="editor-container">
+                    ${tabsHtml}
+                    ${editorsHtml}
+                    <div class="console-output">
+                        <div class="console-title">🖥️ لوحة تحكم المتصفح (Console Output):</div>
+                        <div id="console-output-${index}">اضغط على تشغيل لرؤية المخرجات الحية...</div>
+                    </div>
+                </div>
+
+                <h4>📝 تحليل السطور البرمجية خطوة بخطوة:</h4>
+                <ul class="breakdown-list">
+                    ${lesson.breakdown.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+
+                <div class="info-block challenge"><b>🤖 تحدي المهندس أندرو:</b> ${lesson.challenge}</div>
+                <div class="info-block mistake"><b>⚠️ خطأ شائع احذر منه:</b> ${lesson.mistake}</div>
+                <p style="color: var(--accent-color);"><b>🎯 نصيحة المحترفين (Pro-Tip):</b> ${lesson.pro}</p>
+            `;
+
+            document.getElementById('lesson-content-area').innerHTML = html;
+            document.getElementById('prev-lesson-btn').disabled = (index === 0);
+            document.getElementById('next-lesson-btn').disabled = (index === lessonsData.length - 1);
+        }
+
+        // تشغيل كود جافا سكريبت
+        window.runJSCode = function (index) {
+            const editor = document.getElementById(`js-code-${index}`);
+            const outputDiv = document.getElementById(`console-output-${index}`);
+            const userCode = editor.value;
+
+            outputDiv.innerHTML = "جاري معالجة وتشغيل الكود... ⚡";
+            outputDiv.style.color = "#58a6ff";
+
+            let jsLogs = [];
+            const customConsole = {
+                log: function (msg) {
+                    jsLogs.push(msg);
+                }
+            };
+
+            try {
+                const runFn = new Function('console', userCode);
+                runFn(customConsole);
+                if (jsLogs.length === 0) {
+                    outputDiv.innerHTML = "<span style='color:var(--warning-color);'>تم تشغيل الكود بنجاح ولكن لا توجد مخرجات للطباعة. أضف console.log() لرؤية النتيجة!</span>";
+                } else {
+                    outputDiv.innerHTML = jsLogs.map(l => {
+                        if (typeof l === 'object') return JSON.stringify(l);
+                        return l;
+                    }).join('\n');
+                }
+                outputDiv.style.color = "#58a6ff";
+            } catch (err) {
+                outputDiv.innerHTML = "❌ خطأ في كود جافا سكريبت الخاص بك:\n" + err.message;
+                outputDiv.style.color = "var(--danger-color)";
+            }
+        };
+
+        // تشغيل كود بايثون فقط باستخدام Skulpt
+        window.runPyCode = function (index) {
+            const editor = document.getElementById(`py-code-${index}`);
+            const outputDiv = document.getElementById(`console-output-${index}`);
+            const userCode = editor.value;
+
+            outputDiv.innerHTML = "جاري معالجة وتشغيل الكود... ⚡";
+            outputDiv.style.color = "#58a6ff";
+
+            let pyOutputs = [];
+
+            Sk.configure({
+                output: function (text) {
+                    pyOutputs.push(text);
+                },
+                read: function (x) {
+                    if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined) {
+                        throw "File not found: '" + x + "'";
+                    }
+                    return Sk.builtinFiles["files"][x];
+                },
+                inputfun: function (promptText) {
+                    return window.prompt(promptText || "برجاء إدخال البيانات المطلوبة لكود بايثون:");
+                }
+            });
+
+            Sk.misceval.asyncToPromise(function () {
+                return Sk.importMainWithBody("<stdin>", false, userCode, true);
+            }).then(function (mod) {
+                if (pyOutputs.length === 0) {
+                    outputDiv.innerHTML = "<span style='color:var(--warning-color);'>تم تشغيل كود بايثون بنجاح ولكن لا توجد مخرجات للطباعة. تأكد من استخدام أمر print() لرؤية النتيجة!</span>";
+                } else {
+                    outputDiv.innerText = pyOutputs.join("");
+                }
+                outputDiv.style.color = "#58a6ff";
+            }, function (err) {
+                outputDiv.innerText = "❌ خطأ في كود بايثون الخاص بك:\n" + err.toString();
+                outputDiv.style.color = "var(--danger-color)";
+            });
+        };
+
+        function navigateLesson(direction) {
+            currentLessonIndex += direction;
+            if (currentLessonIndex >= 0 && currentLessonIndex < lessonsData.length) {
+                loadLesson(currentLessonIndex);
+            }
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            if (nameInput === "") {
+                alert("برجاء إدخال اسمك ثلاثي لبدء الاختبار واستخراج التقرير بنجاح! 🚀");
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById('quiz-setup').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('timer-box').style.display = 'block';
+
+            startTimer();
+            loadQuizQuestion(currentQuizIndex);
+        }
+
+        function startTimer() {
+            quizTimer = setInterval(function () {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('timer-display').innerText =
+                    (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    alert("انتهى وقت الاختبار التلقائي! سيتم تجميع وإرسال إجاباتك الحالية فوراً للتقييم.");
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuizQuestion(index) {
+            const qData = quizData[index];
+            document.getElementById('quiz-progress').innerText = `السؤال ${index + 1} من ${quizData.length}`;
+            document.getElementById('question-title').innerText = `السؤال الحالي رقم (${index + 1}):`;
+
+            let html = `
+                <div style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; white-space: pre-wrap; line-height:1.6; color:#ffd700;">${qData.q}</div>
+                
+                <div class="interactive-tab">
+                    <div class="interactive-tab-header" onclick="this.parentElement.classList.toggle('active')">💡 اضغط هنا لإظهار تلميحة المهندس أندرو المساعدة للمساعدة في الحل</div>
+                    <div class="interactive-tab-content">${qData.hint}</div>
+                </div>
+
+                <ul class="options-list">
+                    ${qData.opts.map((opt, oIdx) => `
+                        <li class="option-item" id="opt-item-${oIdx}" onclick="selectOption(${oIdx})">
+                            <input type="radio" name="quiz-opt" id="opt-${oIdx}" value="${oIdx}" ${studentAnswers[index] === oIdx ? 'checked' : ''}>
+                            <label for="opt-${oIdx}" style="cursor:pointer; width:100%; display:block;">${opt}</label>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+
+            document.getElementById('dynamic-quiz-area').innerHTML = html;
+            document.getElementById('feedback-area').innerHTML = "";
+
+            document.getElementById('prev-quiz-btn').disabled = (index === 0);
+            document.getElementById('next-quiz-btn').disabled = (index === quizData.length - 1);
+        }
+
+        function selectOption(optIdx) {
+            document.getElementById(`opt-${optIdx}`).checked = true;
+            studentAnswers[currentQuizIndex] = optIdx;
+        }
+
+        function checkCurrentAnswer() {
+            const selected = studentAnswers[currentQuizIndex];
+            if (selected === null) {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--warning-color);">⚠️ يرجى تحديد إجابة أولاً للتحقق منها!</p>`;
+                return;
+            }
+
+            const correctAns = quizData[currentQuizIndex].ans;
+
+            for (let i = 0; i < quizData[currentQuizIndex].opts.length; i++) {
+                const item = document.getElementById(`opt-item-${i}`);
+                if (item) {
+                    item.classList.remove('correct', 'wrong');
+                    if (i === correctAns) item.classList.add('correct');
+                    else if (i === selected) item.classList.add('wrong');
+                }
+            }
+
+            if (selected === correctAns) {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--success-color);">🎉 إجابة ممتازة وصحيحة عبقري مستر روبوت المطور! تابع للأمام.</p>`;
+            } else {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--danger-color);">❌ إجابة غير دقيقة. راجع التلميحة المساعدة بالأعلى وحاول مجدداً بثقة!</p>`;
+            }
+        }
+
+        function navigateQuiz(direction) {
+            currentQuizIndex += direction;
+            if (currentQuizIndex >= 0 && currentQuizIndex < quizData.length) {
+                loadQuizQuestion(currentQuizIndex);
+            }
+        }
+
+        function submitQuiz() {
+            let unanswered = 0;
+            studentAnswers.forEach(ans => { if (ans === null) unanswered++; });
+
+            if (unanswered > 0) {
+                if (!confirm(`انتبه! لديك ${unanswered} سؤالاً لم تقم بالإجابة عليها بعد في الاختبار الشامل. هل تريد الاستمرار وإنهاء الاختبار بالكامل على أي حال؟`)) {
+                    return;
+                }
+            }
+
+            clearInterval(quizTimer);
+            document.getElementById('timer-box').style.display = 'none';
+
+            let finalScore = 0;
+            let totalQuestions = quizData.length;
+
+            quizData.forEach((quiz, index) => {
+                if (studentAnswers[index] === quiz.ans) {
+                    finalScore++;
+                }
+            });
+
+            let percentage = Math.round((finalScore / totalQuestions) * 100);
+
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('score-summary').innerHTML = `لقد أجبت بشكل صحيح على <b>${finalScore}</b> من أصل <b>${totalQuestions}</b> سؤال بنسبة نجاح بلغت <b>${percentage}%</b>.`;
+
+            document.getElementById('cert-name').innerText = studentName;
+            document.getElementById('cert-score').innerText = `بدرجة تميز بلغت: ${percentage}%`;
+        }
+
+        function shareToWhatsApp() {
+            const targetPhone = "201555772562";
+            const currentScore = document.getElementById('cert-score').innerText.split(': ')[1];
+            const message = `مرحباً مهندس / أندرو، أنا الطالب/الطالبة: ${studentName}.\nهذا تقرير بالواجبات المطلوبة (الحصة السادسة) مني وقد اجتزت الواجبات والاختبارات بنسبة تميز بلغت ${currentScore}! 🎉🤖`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${targetPhone}&text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = function () {
+            loadLesson(currentLessonIndex);
+        };
+    </script>
+</body>
+
+</html>
